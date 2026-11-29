@@ -1,6 +1,6 @@
 {
   "name": "shifting-generator",
-  "version": "1.8.1",
+  "version": "1.9.2",
   "private": true,
   "dependencies": {
     "@capacitor/core": "^6.1.2",
