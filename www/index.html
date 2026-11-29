@@ -40,6 +40,12 @@ h2{font-size:13px;margin:0 0 8px;color:var(--ac)}
 .abc{display:flex;gap:4px}
 .abc button{padding:5px 10px;border-radius:8px;font-weight:700;background:var(--off);color:var(--mut)}
 .abc button.on{background:var(--ac);color:var(--acx)}
+.pi.sh,.si.sh{border-left:4px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 85%);padding-left:8px}
+.si.sh{padding-left:8px}
+.sh-nugget{--c:#f59e0b}.sh-stick{--c:#3b82f6}.sh-abc{--c:#a855f7}.sh-coin{--c:#14b8a6}.sh-crunchy{--c:#ef4444}
+.plegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.plegend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);border:1px solid var(--bd);border-radius:999px;padding:3px 10px}
+.plegend i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
 .plist{column-count:2;column-gap:12px;margin-top:6px}
 .pi{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--bd);min-width:0;break-inside:avoid;-webkit-column-break-inside:avoid}
 .pi span{min-width:0;overflow-wrap:anywhere;line-height:1.3}
@@ -100,11 +106,11 @@ h2{font-size:13px;margin:0 0 8px;color:var(--ac)}
 <div class="abt" id="about" hidden role="dialog" aria-modal="true" aria-label="Tentang aplikasi"><div class="abc2">
 <button class="abx" id="aboutx" type="button" aria-label="Tutup">✕</button>
 <div class="aav"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<div class="abg">● v1.86 · Developer</div>
+<div class="abg">● v1.92 · Developer</div>
 <h2 class="anm" style="color:var(--tx)">Nega Putra Riyanto</h2>
 <p class="asub">// Production Foreman · FP Division</p>
 <div class="agr"><div><small>Divisi</small><b>Further Processing</b></div><div><small>Perusahaan</small><b>PT. CPI Cicalengka</b></div><div><small>Role</small><b>Production Foreman</b></div><div><small>Bidang</small><b>IT · Self-taught</b></div></div>
-<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · v1.86 · 2026</span></div>
+<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · v1.92 · 2026</span></div>
 <div class="aft">Founder &amp; Creative Director · <b>Tech Corner</b></div>
 </div></div>
 <div id="toast">Tersalin ✓</div>
@@ -189,10 +195,10 @@ var SUP=[
   {fixed:true,people:["Agung Y"]},
   {people:["Aril"]}]},
  {name:"Drystore",offset:0,gaps:[480,180,420],shifts:[
-  {people:["Dandi"]},
   {people:["Ivan"]},
+  {people:["Wandi W"]},
   {fixed:true,people:["Eem"]},
-  {fixed:true,people:["Wandi W"]}]},
+  {people:["Dandi"]}]},
  {name:"Checker FG",offset:0,shifts:[
   {t:360,people:["Dindin P"]},
   {t:1080,night:false,people:["Ria E"]}]},
@@ -254,15 +260,16 @@ var PRODUK=[
  "Fiesta Chicken Nugget 400gr","Fiesta Chicken Nugget 200gr",
  "Champ Chicken Nugget 900gr","Champ Chicken Nugget 450gr","Champ Chicken Nugget 225gr",
  "Akumo Nugget 1kg","Akumo Nugget 500gr","Akumo Nugget 250gr",
- "Asimo Nugget 1Kg","Asimo Nugget 500gr","Asimo Nugget 250gr",
- "Okey Nugget 1kg","Okey Nugget 500gr",
  "Fiesta Stikie Nugget 400gr","Fiesta Stikie Nugget 200gr",
  "Champ Stick 900gr","Champ Stick 450gr","Champ Stick 225gr",
  "Akumo Stick 1kg","Akumo Stick 500gr","Akumo Stick 250gr",
  "Asimo Stick 1Kg","Asimo Stick 500gr","Asimo Stick 250gr",
  "Okey Stikie 1kg","Okey Stikie 500gr",
  "Fiesta ABC 400gr","Fiesta ABC 200gr","Champ ABC 450gr","Champ ABC 225gr",
+ "Champ Crunchy 450gr","Champ Crunchy 225gr","Fiesta Bubble 400gr",
  "Champ Coin 900gr","Champ Coin 450gr","Akumo Coin 500gr","Akumo Coin 200gr",
+ "Asimo Nugget 1Kg","Asimo Nugget 500gr","Asimo Nugget 250gr",
+ "Okey Nugget 1kg","Okey Nugget 500gr",
  "Chicken Nugget Hachi Grill 1 Kg","Shake Shake Chicken Nugget 1 Kg"
 ];
 /* Daftar produk Nonforming (halaman Produk, card kedua). Tambah/ubah produk di sini; gramasi terbaca otomatis dari nama (gr / kg). */
@@ -321,7 +328,7 @@ var TEAMS=[
  {id:"sup",label:"Support",title:"Berikut Jadwal Supporting",base:"2026-11-10",tof:0,data:SUP},
  {id:"thumb",abc:true,label:"Thumbling",title:"Berikut Jadwal tim Thumbling",base:"2026-11-14",tof:0,defOff:["Egi","Lyo","Andi S"],legacyDef:["Perry","Egi","Fikri","Lyo","Dendi","Andi S","Sansan"],data:THUMB},
  {id:"nf1",abc:true,label:"NF1",title:"Berikut Jadwal tim Input Nonforming Line IQF 1",base:"2026-11-14",tof:0,data:NF1},
- {id:"nf2",abc:true,label:"NF2",title:"Berikut Jadwal tim NF2",base:"2026-11-15",tof:0,groups:[{label:"FP",title:"Berikut Jadwal tim FP",sections:[0]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[1]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[2,3]}],data:NF2},
+ {id:"nf2",abc:true,label:"NF2",title:"Berikut Jadwal tim Input Nonforming",base:"2026-11-15",tof:0,groups:[{label:"FP",title:"Berikut Jadwal tim FP",sections:[0]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[1]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[2,3]}],data:NF2},
  {id:"produk",label:"Produk",type:"produk",data:PRODUK,data2:PRODUK_NF,data3:PRODUK_RHEON},
  {id:"supply",label:"Supply",type:"supply",tof:0,data:SUPPLY}
 ];
@@ -490,7 +497,7 @@ function mkProdukBlock(cfg){
   root.innerHTML=
    '<div class="card psel" hidden><div class="chead"><div class="head pttl"></div><div class="abc"><button class="sg">Gramasi</button><button class="sn">Nama Produk</button></div></div><ul class="sl"></ul></div>'+
    '<div class="card"><button class="sec ptog" style="width:100%;text-align:left"></button>'+
-   '<div class="pbody" hidden><div class="row" style="margin-top:10px"><button class="sec pall">Pilih Semua</button><button class="sec pnone">Hapus Semua</button></div><div class="plist"></div></div></div>';
+   '<div class="pbody" hidden><div class="row" style="margin-top:10px"><button class="sec pall">Pilih Semua</button><button class="sec pnone">Hapus Semua</button></div><div class="plegend" hidden></div><div class="plist"></div></div></div>';
   var q=function(c){return root.querySelector(c)};
   var items=cfg.data.map(function(n,i){
     var m=/(\d+(?:[.,]\d+)?)\s*(kg|gr|g)\b/i.exec(n);
@@ -498,6 +505,9 @@ function mkProdukBlock(cfg){
     return {id:i,name:n,g:g,base:m?n.replace(m[0],"").replace(/\s+/g," ").trim():n};
   });
   var sel=[],sk=null,sd=1,boxes={},open=false;
+  // warna menurut bentuk (khusus Forming)
+  var SHAPES=[["stick","Stick",/stik|stick/i],["abc","ABC",/\babc\b/i],["coin","Coin",/coin/i],["crunchy","Crunchy",/crunchy|bubble/i],["nugget","Nugget",/nugget/i]];
+  function shapeOf(n){if(cfg.tag!=="Forming")return null;if(/^(asimo|okey)\s+nugget/i.test(n))return"coin";for(var i=0;i<SHAPES.length;i++)if(SHAPES[i][2].test(n))return SHAPES[i][0];return null}
   function togLabel(){q(".ptog").textContent=(open?"▲ Sembunyikan":"▼ Tampilkan")+" List Produk "+cfg.tag+" · "+sel.length+" dipilih dari "+items.length}
   q(".ptog").onclick=function(){open=!open;q(".pbody").hidden=!open;togLabel()};
   try{
@@ -510,8 +520,11 @@ function mkProdukBlock(cfg){
 
   // daftar centang
   var pl=q(".plist");
+  if(cfg.tag==="Forming"){var lg=q(".plegend");lg.hidden=false;
+    SHAPES.slice().sort(function(x,y){var o=["nugget","stick","abc","coin","crunchy"];return o.indexOf(x[0])-o.indexOf(y[0])}).forEach(function(h){
+      var sp=document.createElement("span");sp.className="sh-"+h[0];var d=document.createElement("i");sp.appendChild(d);sp.appendChild(document.createTextNode(h[1]));lg.appendChild(sp)})}
   items.forEach(function(it){
-    var lb=document.createElement("label");lb.className="pi";
+    var lb=document.createElement("label");lb.className="pi";var shp=shapeOf(it.name);if(shp)lb.className="pi sh sh-"+shp;
     var cb=document.createElement("input");cb.type="checkbox";cb.checked=has(it.id);
     cb.onchange=function(){
       if(cb.checked){if(!has(it.id))sel.push({id:it.id,q:1})}
@@ -536,7 +549,7 @@ function mkProdukBlock(cfg){
     q(".psel").hidden=!sel.length;q(".pttl").textContent=cfg.ttl+" ("+sel.length+")";
     ul.innerHTML="";
     sel.forEach(function(s){
-      var it=items[s.id],li=document.createElement("li");li.className="si";li.dataset.id=s.id;
+      var it=items[s.id],li=document.createElement("li");li.className="si";li.dataset.id=s.id;var shp=shapeOf(it.name);if(shp)li.className="si sh sh-"+shp;
       var hd=document.createElement("span");hd.className="hd";hd.textContent="⋮⋮";hd.title="Geser untuk mengubah urutan";
       var nm=document.createElement("span");nm.className="nm";nm.textContent=it.name;
       var qi=document.createElement("input");qi.type="number";qi.min="1";qi.value=s.q;qi.setAttribute("inputmode","numeric");
