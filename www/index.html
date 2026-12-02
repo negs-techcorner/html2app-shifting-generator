@@ -108,11 +108,11 @@ h2{font-size:13px;margin:0 0 8px;color:var(--ac)}
 <div class="abt" id="about" hidden role="dialog" aria-modal="true" aria-label="Tentang aplikasi"><div class="abc2">
 <button class="abx" id="aboutx" type="button" aria-label="Tutup">✕</button>
 <div class="aav"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<div class="abg">● v1.95 · Developer</div>
+<div class="abg">● v1.97 · Developer</div>
 <h2 class="anm" style="color:var(--tx)">Nega Putra Riyanto</h2>
 <p class="asub">// Production Foreman · FP Division</p>
 <div class="agr"><div><small>Divisi</small><b>Further Processing</b></div><div><small>Perusahaan</small><b>PT. CPI Cicalengka</b></div><div><small>Role</small><b>Production Foreman</b></div><div><small>Bidang</small><b>IT · Self-taught</b></div></div>
-<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · v1.95 · 2026</span></div>
+<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · v1.97 · 2026</span></div>
 <div class="aft">Founder &amp; Creative Director · <b>Tech Corner</b></div>
 </div></div>
 <div id="toast">Tersalin ✓</div>
@@ -257,14 +257,14 @@ var NF2=[
   {people:["Ina S","Roma","Bella","Lia","Kania","Jamal (Support MP)"]},
   {people:["M Rifki Z","Ade R","Windy","Yesi","Yunita","Dedi R (Support MP)"]}]}
 ];
-/* Repack: tiga card tim (A, B, C), masing-masing berisi semua bagian di jamnya sendiri (groups dengan sh = nomor shift). Jam shift pertama = master -2 jam (tof:-120), mingguan ikut rolling. */
+/* Repack: tiga card tim (A, B, C), masing-masing berisi semua bagian di jamnya sendiri (groups dengan sh = nomor shift). Jam shift pertama = jam drum master (tof:0), mingguan ikut rolling. */
 var REPACK=[
  {name:"Bongkar & Transfer Kentang",offset:0,shifts:[
   {people:["Rizal M","Alvi","Ridho","Perry I"]},
   {people:["M Rava","Asep K","Andri R"]},
   {people:["Raden","Budi K","Ilham","Fikri"]}]},
  {name:"Operator MHW / Kawashima",offset:0,shifts:[
-  {night:false,people:["Tedi","Rizki"]},
+  {people:["Tedi","Rizki"]},
   {people:["Robi","Danar"]},
   {people:["Ujang","Krismon"]}]},
  {name:"Input Bucket Elevator",offset:0,shifts:[
@@ -354,7 +354,7 @@ var TEAMS=[
  {id:"thumb",abc:true,label:"Thumbling",title:"Berikut Jadwal tim Thumbling",base:"2026-11-14",tof:0,defOff:["Egi","Lyo","Andi S"],legacyDef:["Perry","Egi","Fikri","Lyo","Dendi","Andi S","Sansan"],data:THUMB},
  {id:"nf1",abc:true,label:"NF1",title:"Berikut Jadwal tim Input Nonforming Line IQF 1",base:"2026-11-14",tof:0,data:NF1},
  {id:"nf2",abc:true,label:"NF2",title:"Berikut Jadwal tim Input Nonforming",base:"2026-11-15",tof:0,groups:[{label:"FP",title:"Berikut Jadwal tim FP",sections:[0]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[1]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[2,3]}],data:NF2},
- {id:"repack",abc:true,label:"Repack",title:"Berikut Jadwal tim Repack",base:"2026-11-29",tof:-120,defOff:["Ridho","Perry I","Andri R","Ilham","Fikri"],groups:[{label:"A",title:"Berikut Jadwal tim Repack",sh:0,sections:[0,1,2,3,4]},{label:"B",title:"Berikut Jadwal tim Repack",sh:1,sections:[0,1,2,3,4]},{label:"C",title:"Berikut Jadwal tim Repack",sh:2,sections:[0,1,2,3,4]}],data:REPACK},
+ {id:"repack",abc:true,label:"Repack",title:"Berikut Jadwal tim Repack",base:"2026-11-29",tof:0,defOff:["Ridho","Perry I","Andri R","Ilham","Fikri"],groups:[{label:"A",title:"Berikut Jadwal tim Repack",sh:0,sections:[0,1,2,3,4]},{label:"B",title:"Berikut Jadwal tim Repack",sh:1,sections:[0,1,2,3,4]},{label:"C",title:"Berikut Jadwal tim Repack",sh:2,sections:[0,1,2,3,4]}],data:REPACK},
  {id:"produk",label:"Produk",type:"produk",data:PRODUK,data2:PRODUK_NF,data3:PRODUK_RHEON},
  {id:"supply",label:"Supply",type:"supply",tof:0,data:SUPPLY}
 ];
