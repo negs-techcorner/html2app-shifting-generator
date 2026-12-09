@@ -47,6 +47,16 @@ h2{font-size:13px;margin:0 0 8px;color:var(--ac)}
 .plegend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);border:1px solid var(--bd);border-radius:999px;padding:3px 10px;cursor:pointer;user-select:none;-webkit-user-select:none}
 .plegend span.on{border-color:var(--c,var(--ac));background:color-mix(in srgb,var(--c,var(--ac)) 18%,transparent);color:var(--tx)}
 .pi[hidden]{display:none}
+textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:9px;font:inherit;min-height:150px;resize:vertical}
+.otx{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:inherit}
+.otx.mut{color:var(--mut)}
+#toast{z-index:60}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-weight:500}
+.opt b{font-size:16px}
+.opt small{display:block;color:var(--mut);margin-top:2px;font-size:12px}
+.opt.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.setnote{margin-top:6px;padding:10px;border:1px solid var(--ac);border-radius:10px;background:color-mix(in srgb,var(--ac) 10%,transparent);font-size:13px;text-align:left}
+.setnote[hidden]{display:none}
 .plegend i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
 .plist{column-count:2;column-gap:12px;margin-top:6px}
 .pi{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--bd);min-width:0;break-inside:avoid;-webkit-column-break-inside:avoid}
@@ -96,7 +106,7 @@ h2{font-size:13px;margin:0 0 8px;color:var(--ac)}
 </head>
 <body>
 <main>
-<div class="brand"><button class="logo" id="logo" type="button" aria-label="Logo Shifting Generator, tahan untuk info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><h1>Shifting Generator</h1></div>
+<div class="brand"><button class="logo" id="logo" type="button" aria-label="Logo Shifting Generator, tahan untuk info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><h1>Shifting Generator</h1><button class="icn" id="setb" type="button" title="Pengaturan" aria-label="Pengaturan" style="margin-left:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
 <div class="card">
 <div class="row" style="margin-top:0"><button class="sec sq" id="mprev">◀</button><div><label for="mdate">Tanggal jadwal</label><input type="date" id="mdate"></div><button class="sec sq" id="mnext">▶</button></div>
 <div class="row" style="justify-content:center;gap:16px;margin-top:8px"><button class="icn" id="mrollb" title="Roll mundur (1 minggu)" aria-label="Roll mundur" style="flex:0 0 48px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button><button class="icn" id="mrollf" title="Roll maju (1 minggu)" aria-label="Roll maju" style="flex:0 0 48px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button><button class="icn" id="mreset" title="Reset ke jadwal awal" aria-label="Reset ke jadwal awal" style="flex:0 0 48px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button></div>
@@ -108,12 +118,19 @@ h2{font-size:13px;margin:0 0 8px;color:var(--ac)}
 <div class="abt" id="about" hidden role="dialog" aria-modal="true" aria-label="Tentang aplikasi"><div class="abc2">
 <button class="abx" id="aboutx" type="button" aria-label="Tutup">✕</button>
 <div class="aav"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<div class="abg">● v1.97 · Developer</div>
+<div class="abg">● V.1.05 · Developer</div>
 <h2 class="anm" style="color:var(--tx)">Nega Putra Riyanto</h2>
 <p class="asub">// Production Foreman · FP Division</p>
 <div class="agr"><div><small>Divisi</small><b>Further Processing</b></div><div><small>Perusahaan</small><b>PT. CPI Cicalengka</b></div><div><small>Role</small><b>Production Foreman</b></div><div><small>Bidang</small><b>IT · Self-taught</b></div></div>
-<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · v1.97 · 2026</span></div>
+<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.05 · 2026</span></div>
 <div class="aft">Founder &amp; Creative Director · <b>Tech Corner</b></div>
+</div></div>
+<div class="abt" id="setd" hidden role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="abc2" style="text-align:left">
+<button class="abx" id="setx" type="button" aria-label="Tutup">✕</button>
+<h2 style="margin:0 0 2px;font-size:18px;color:var(--tx)">Pengaturan</h2>
+<p class="hint" style="margin:0 0 12px">Arah rolling jadwal (urutan shift satu tim dari pekan ke pekan). Shift 3 = jam drum, shift 1 = jam kedua, shift 2 = jam ketiga.</p>
+<div id="setopts"></div>
+<div class="setnote" id="setnote" hidden><div style="margin-bottom:8px">Pengaturan diubah. Simpan agar dimuat otomatis saat aplikasi dibuka.</div><div class="row" style="margin-top:0"><button class="sec" id="setcancel" type="button">Batal</button><button id="setsave" type="button">Simpan</button></div></div>
 </div></div>
 <div id="toast">Tersalin ✓</div>
 
@@ -355,6 +372,7 @@ var TEAMS=[
  {id:"nf1",abc:true,label:"NF1",title:"Berikut Jadwal tim Input Nonforming Line IQF 1",base:"2026-11-14",tof:0,data:NF1},
  {id:"nf2",abc:true,label:"NF2",title:"Berikut Jadwal tim Input Nonforming",base:"2026-11-15",tof:0,groups:[{label:"FP",title:"Berikut Jadwal tim FP",sections:[0]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[1]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[2,3]}],data:NF2},
  {id:"repack",abc:true,label:"Repack",title:"Berikut Jadwal tim Repack",base:"2026-11-29",tof:0,defOff:["Ridho","Perry I","Andri R","Ilham","Fikri"],groups:[{label:"A",title:"Berikut Jadwal tim Repack",sh:0,sections:[0,1,2,3,4]},{label:"B",title:"Berikut Jadwal tim Repack",sh:1,sections:[0,1,2,3,4]},{label:"C",title:"Berikut Jadwal tim Repack",sh:2,sections:[0,1,2,3,4]}],data:REPACK},
+ {id:"overtime",label:"Overtime",type:"overtime"},
  {id:"produk",label:"Produk",type:"produk",data:PRODUK,data2:PRODUK_NF,data3:PRODUK_RHEON},
  {id:"supply",label:"Supply",type:"supply",tof:0,data:SUPPLY}
 ];
@@ -409,7 +427,7 @@ function build(tm,idx){
   var tgt=$("mdate");
 
   function wk(){return Math.round((sun(pd(tgt.value))-sun(pd(tm.base)))/6048e5)}
-  function shift(){var k=wk();return tm.dir=="-1"?-k:k}
+  function shift(){var k=wk();return ROLL=="321"?-k:ROLL=="123"?k+1:k}
   function group(s,j){
     var sh=s.shifts,idx=[],a;
     sh.forEach(function(x,i){if(!x.fixed)idx.push(i)});
@@ -691,6 +709,81 @@ function buildProduk(tm,idx){
   return root;
 }
 
+/* Overtime: tempel list tim dari halaman lain; jam masuk diambil dari baris jam di list, user cukup memilih jam pulang (drum).
+   Pembacaan: baris *Nama Area* = area, baris jam (21.00 ...) = jam masuk untuk nama di bawahnya, baris "- Nama" = orang; judul "Berikut ..." dan tanggal diabaikan. */
+function buildOvertime(tm,idx){
+  var root=document.createElement("section");root.className="page";
+  var BLNF=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  root.innerHTML='<div class="phead"><h1>'+tm.label+'</h1><button class="icn ocopy" title="Salin list overtime" aria-label="Salin list overtime">'+ICON+'</button></div>'+
+   '<div class="card"><label for="otxt">Tempel list tim (salin dari halaman lain)</label><textarea id="otxt" placeholder="Tempel di sini..."></textarea>'+
+   '<div class="row"><div><label for="otg">Tanggal (otomatis dari list)</label><input type="date" id="otg"></div><button class="sec oclr" type="button">Bersihkan</button></div>'+
+   '<label style="margin-top:12px">Jam pulang</label><div class="drum" style="margin-top:0"><div class="col" id="ojh"></div><b>:</b><div class="col" id="ojn"></div></div>'+
+   '<p class="hint odur"></p></div>'+
+   '<div class="card"><pre class="otx"></pre></div>';
+  var q=function(c){return root.querySelector(c)};
+  var ta=q("#otxt"),tg=q("#otg"),pre=q(".otx"),dur=q(".odur"),dh=q("#ojh"),dn=q("#ojn"),PH=0,PM=0;
+  tg.value=iso(new Date());
+  try{var sv0=JSON.parse(localStorage.getItem("jadwalOT")||"{}");if(typeof sv0.h=="number"&&sv0.h>=0&&sv0.h<24)PH=sv0.h;if(typeof sv0.n=="number"&&sv0.n>=0&&sv0.n<60)PM=sv0.n}catch(e){}
+  function tt(m){return pad(Math.floor(m/60))+"."+pad(m%60)}
+  function durText(m){var h=Math.floor(m/60),r=m%60;if(!r)return h+" jam";if(!h)return r+" menit";return h+" jam "+r+" menit"}
+  function parse(t){
+    var ent=[],cur="Lainnya",ct=null,skip=0;
+    t.split(/\r?\n/).forEach(function(raw){
+      var l=raw.trim();if(!l)return;
+      var m=l.match(/^[*_]+(.+?)[*_]+$/);
+      if(m){var h=m[1].trim();if(!h||/^berikut/i.test(h)||/^(Minggu|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu)\b/i.test(h))return;cur=h;ct=null;return}
+      var n=l.match(/^(?:[-•–—·]\s*|\d+[.)]\s+)(.+)$/);
+      if(n){var nm=n[1].trim();if(!nm||/^\(kosong\)$/i.test(nm))return;nm=nm.replace(/\s*\([^)]*\)/g,"").trim();if(!nm)return;if(ct==null){skip++;return}ent.push({s:cur,t:ct,n:nm});return}
+      var tm2=l.match(/^(\d{1,2})[.:](\d{2})\b/);
+      if(tm2)ct=(+tm2[1])*60+(+tm2[2]);
+    });
+    return {ent:ent,skip:skip};
+  }
+  /* tanggal diambil otomatis dari judul list yang ditempel (mis. "Kamis 10 Des 2026"); bisa diubah manual */
+  var lastAuto="";
+  function findDate(t){
+    var MN={jan:0,feb:1,mar:2,apr:3,mei:4,jun:5,jul:6,agu:7,agt:7,ags:7,sep:8,okt:9,nov:10,des:11},m=/(\d{1,2})\s+([A-Za-z]{3,9})\.?\s+(\d{4})/.exec(t);
+    if(!m)return "";var mo=MN[m[2].slice(0,3).toLowerCase()];if(mo==null)return "";
+    var d=new Date(+m[3],mo,+m[1]);return d.getMonth()===mo?iso(d):"";
+  }
+  var out="";
+  function render(){
+    var fd=findDate(ta.value);if(fd&&fd!==lastAuto){lastAuto=fd;tg.value=fd}
+    try{localStorage.setItem("jadwalOT",JSON.stringify({h:PH,n:PM}))}catch(e){}
+    var P=PH*60+PM,r=parse(ta.value),blocks=[],map={},times=[],none=0,dd=pd(tg.value);
+    r.ent.forEach(function(e){
+      /* overtime = jam pulang dikurangi akhir jam kerja normal (8 jam, Sabtu 6 jam; shift malam >= 18.00 dihitung hari sebelumnya) */
+      var sd=new Date(dd);if(e.t>=1080)sd.setDate(sd.getDate()-1);
+      var nm=sd.getDay()==6?360:480,end=(e.t+nm)%1440,df=(((P-end)%1440)+1440)%1440,d=df<=720?df:0;
+      if(!times.some(function(x){return x.t===e.t&&x.end===end}))times.push({t:e.t,end:end});
+      if(!d){none++;return}
+      var sc=map[e.s];
+      if(!sc){sc=map[e.s]={name:e.s,subs:[],bd:{}};blocks.push(sc)}
+      var b=sc.bd[d];
+      if(!b){b=sc.bd[d]={d:d,names:[],seen:{}};sc.subs.push(b)}
+      var lk=e.n.toLowerCase();if(!b.seen[lk]){b.seen[lk]=1;b.names.push(e.n)}
+    });
+    var info="Jam pulang: "+tt(P)+" · Jam kerja normal 8 jam (Sabtu 6 jam)";
+    if(times.length)info+=" · Masuk dari list: "+times.map(function(x){return tt(x.t)+" (normal sampai "+tt(x.end)+")"}).join(", ");
+    if(none)info+=" · "+none+" nama belum melewati jam normal";
+    if(r.skip)info+=" · "+r.skip+" nama tanpa jam masuk diabaikan";
+    dur.textContent=info;out="";
+    if(!blocks.length){pre.className="otx mut";pre.textContent=ta.value.trim()?r.ent.length?"Tidak ada overtime: jam pulang belum melewati jam kerja normal. Pilih jam pulang yang lebih akhir.":"Belum ada nama dengan jam masuk terbaca. Salin list lengkap dengan baris jam, nama diawali \"-\" dan area ditulis *Nama Area*.":"Hasil list overtime muncul di sini.";return}
+    var d0=pd(tg.value),o=["*Berikut list overtime, "+HARI[d0.getDay()]+" "+d0.getDate()+" "+BLNF[d0.getMonth()]+" "+d0.getFullYear()+"*",""];
+    blocks.forEach(function(sc){o.push(sc.name);sc.subs.forEach(function(b,k){if(k)o.push("");o.push(durText(b.d));b.names.forEach(function(x){o.push("- "+x)})});o.push("")});
+    out=o.join("\n").trim();pre.className="otx";pre.textContent=out;
+  }
+  drum(dh,24,function(){return PH},function(i){PH=i;dh.mark();render()});
+  drum(dn,60,function(){return PM},function(i){PM=i;dn.mark();render()});
+  [ta,tg].forEach(function(e){e.addEventListener("input",render);e.addEventListener("change",render)});
+  q(".oclr").onclick=function(){ta.value="";lastAuto="";render()};
+  q(".ocopy").onclick=function(){if(out)copyText(out)};
+  root.refresh=function(){};
+  root.onshow=function(){dh.sync();dn.sync()};
+  dh.mark();dn.mark();render();
+  return root;
+}
+
 function buildSupply(tm,idx){
   var root=document.createElement("section");root.className="page";
   root.innerHTML='<div class="phead"><h1>'+tm.label+'</h1></div><div class="view"></div>';
@@ -735,6 +828,7 @@ function buildSupply(tm,idx){
 function show(i){
   cur=i;
   pages.forEach(function(p,k){p.classList.toggle("act",k==i)});
+  if(pages[i]&&pages[i].onshow)pages[i].onshow();
   Array.prototype.forEach.call($("tabs").children,function(b,k){b.classList.toggle("act",k==i)});
   save();window.scrollTo(0,0);
 }
@@ -743,6 +837,9 @@ var n0=new Date();n0.setDate(n0.getDate()+1);$("mdate").value=iso(n0);
 var sv=load(),OLD=["rheon","fla","mhw","fp","sup","supply","thumb","nf1"],saved={};
 if(sv&&sv.t){if(Array.isArray(sv.t)){sv.t.forEach(function(x,i){if(OLD[i])saved[OLD[i]]=x})}else saved=sv.t}
 if(sv&&typeof sv.master=="number")MASTER=sv.master;
+/* arah rolling: default 3-2-1; pilihan tersimpan dimuat otomatis */
+var ROLL="321";
+try{var ss0=JSON.parse(localStorage.getItem("jadwalSet")||"{}");if(["321","312","123"].indexOf(ss0.roll)>=0)ROLL=ss0.roll}catch(e){}
 TEAMS.forEach(function(tm,i){
   var s=saved[tm.id];
   if(s){tm.off=s.off||{}}
@@ -755,7 +852,7 @@ TEAMS.forEach(function(tm,i){
   }
   var b=document.createElement("button");b.className="tab";b.textContent=tm.label;
   b.onclick=function(){show(i)};$("tabs").appendChild(b);
-  var p=(tm.type=="supply"?buildSupply(tm,i):tm.type=="produk"?buildProduk(tm,i):build(tm,i));pages.push(p);$("pages").appendChild(p);
+  var p=(tm.type=="supply"?buildSupply(tm,i):tm.type=="produk"?buildProduk(tm,i):tm.type=="overtime"?buildOvertime(tm,i):build(tm,i));pages.push(p);$("pages").appendChild(p);
 });
 var mh=$("dh"),mm=$("dm");
 function setMaster(){mh.mark();mm.mark();pages.forEach(function(p){p.refresh()});save()}
@@ -796,6 +893,35 @@ show(pi);
   $("aboutx").onclick=close;
   ab.addEventListener("click",function(e){if(e.target===ab&&Date.now()-at>400)close()});
   document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!ab.hidden)close()});
+})();
+
+/* pengaturan: arah rolling jadwal (disimpan di localStorage "jadwalSet", dimuat otomatis saat aplikasi dibuka) */
+(function(){
+  var dlg=$("setd"),opts=$("setopts"),note=$("setnote"),stored=ROLL,at=0;
+  var OPT=[["321","3-2-1","Mundur: tim berpindah shift 3, 2, 1, lalu kembali ke 3"],["312","3-1-2","Maju: tim berpindah shift 3, 1, 2, lalu kembali ke 3"],["123","1-2-3","Maju, mulai dari shift 1: tim berpindah shift 1, 2, 3, lalu kembali ke 1"]];
+  function refreshAll(){pages.forEach(function(p){p.refresh()})}
+  function msg(m){var t=$("toast"),old=t.textContent;t.textContent=m;toast();setTimeout(function(){t.textContent=old},1700)}
+  function draw(){
+    opts.innerHTML="";
+    OPT.forEach(function(o){
+      var b=document.createElement("button");b.type="button";b.className="opt"+(o[0]===ROLL?" on":"");
+      var h=document.createElement("b");h.textContent=o[1];var sm=document.createElement("small");sm.textContent=o[2];
+      b.appendChild(h);b.appendChild(sm);
+      b.onclick=function(){if(ROLL===o[0])return;ROLL=o[0];draw();refreshAll();note.hidden=(ROLL===stored)};
+      opts.appendChild(b);
+    });
+  }
+  function open(){at=Date.now();ROLL=stored;draw();note.hidden=true;dlg.hidden=false;document.body.style.overflow="hidden"}
+  function close(){dlg.hidden=true;document.body.style.overflow="";if(ROLL!==stored){ROLL=stored;refreshAll()}}
+  $("setb").onclick=open;
+  $("setx").onclick=close;
+  $("setcancel").onclick=function(){ROLL=stored;draw();refreshAll();note.hidden=true};
+  $("setsave").onclick=function(){
+    var ok=true;try{localStorage.setItem("jadwalSet",JSON.stringify({roll:ROLL}))}catch(e){ok=false}
+    stored=ROLL;close();msg(ok?"Pengaturan disimpan ✓":"Gagal menyimpan (hanya berlaku sementara)");
+  };
+  dlg.addEventListener("click",function(e){if(e.target===dlg&&Date.now()-at>400)close()});
+  document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!dlg.hidden)close()});
 })();
 
 /* geser kiri/kanan untuk pindah halaman */
