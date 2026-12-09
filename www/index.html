@@ -118,17 +118,17 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
 <div class="abt" id="about" hidden role="dialog" aria-modal="true" aria-label="Tentang aplikasi"><div class="abc2">
 <button class="abx" id="aboutx" type="button" aria-label="Tutup">✕</button>
 <div class="aav"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<div class="abg">● V.1.05 · Developer</div>
+<div class="abg">● V.1.06 · Developer</div>
 <h2 class="anm" style="color:var(--tx)">Nega Putra Riyanto</h2>
 <p class="asub">// Production Foreman · FP Division</p>
 <div class="agr"><div><small>Divisi</small><b>Further Processing</b></div><div><small>Perusahaan</small><b>PT. CPI Cicalengka</b></div><div><small>Role</small><b>Production Foreman</b></div><div><small>Bidang</small><b>IT · Self-taught</b></div></div>
-<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.05 · 2026</span></div>
+<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.06 · 2026</span></div>
 <div class="aft">Founder &amp; Creative Director · <b>Tech Corner</b></div>
 </div></div>
 <div class="abt" id="setd" hidden role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="abc2" style="text-align:left">
 <button class="abx" id="setx" type="button" aria-label="Tutup">✕</button>
 <h2 style="margin:0 0 2px;font-size:18px;color:var(--tx)">Pengaturan</h2>
-<p class="hint" style="margin:0 0 12px">Arah rolling jadwal (urutan shift satu tim dari pekan ke pekan). Shift 3 = jam drum, shift 1 = jam kedua, shift 2 = jam ketiga.</p>
+<p class="hint" style="margin:0 0 12px">Arah rolling jadwal</p>
 <div id="setopts"></div>
 <div class="setnote" id="setnote" hidden><div style="margin-bottom:8px">Pengaturan diubah. Simpan agar dimuat otomatis saat aplikasi dibuka.</div><div class="row" style="margin-top:0"><button class="sec" id="setcancel" type="button">Batal</button><button id="setsave" type="button">Simpan</button></div></div>
 </div></div>
@@ -898,7 +898,7 @@ show(pi);
 /* pengaturan: arah rolling jadwal (disimpan di localStorage "jadwalSet", dimuat otomatis saat aplikasi dibuka) */
 (function(){
   var dlg=$("setd"),opts=$("setopts"),note=$("setnote"),stored=ROLL,at=0;
-  var OPT=[["321","3-2-1","Mundur: tim berpindah shift 3, 2, 1, lalu kembali ke 3"],["312","3-1-2","Maju: tim berpindah shift 3, 1, 2, lalu kembali ke 3"],["123","1-2-3","Maju, mulai dari shift 1: tim berpindah shift 1, 2, 3, lalu kembali ke 1"]];
+  var OPT=[["321","3-2-1","Malam-Siang-Pagi ke Malam"],["312","3-1-2","Malam-Pagi-Siang ke Malam"],["123","1-2-3","Pagi-Siang-Malam ke Pagi"]];
   function refreshAll(){pages.forEach(function(p){p.refresh()})}
   function msg(m){var t=$("toast"),old=t.textContent;t.textContent=m;toast();setTimeout(function(){t.textContent=old},1700)}
   function draw(){
