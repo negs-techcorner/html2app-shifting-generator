@@ -57,6 +57,12 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
 .opt.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
 .setnote{margin-top:6px;padding:10px;border:1px solid var(--ac);border-radius:10px;background:color-mix(in srgb,var(--ac) 10%,transparent);font-size:13px;text-align:left}
 .setnote[hidden]{display:none}
+.pbody{overflow:hidden;transition:height .3s ease,opacity .25s ease}
+.ptog svg{transition:transform .3s ease}
+.ptog[aria-expanded="true"] svg{transform:rotate(180deg)}
+.pttl .bt{color:var(--ac);font-weight:600;margin-left:6px}
+.abc .sg,.abc .sn{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
+@media (prefers-reduced-motion:reduce){.pbody,.ptog svg{transition:none}}
 .plegend i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
 .plist{column-count:2;column-gap:12px;margin-top:6px}
 .pi{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--bd);min-width:0;break-inside:avoid;-webkit-column-break-inside:avoid}
@@ -118,11 +124,11 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
 <div class="abt" id="about" hidden role="dialog" aria-modal="true" aria-label="Tentang aplikasi"><div class="abc2">
 <button class="abx" id="aboutx" type="button" aria-label="Tutup">✕</button>
 <div class="aav"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<div class="abg">● V.1.09 · Developer</div>
+<div class="abg">● V.1.14 · Developer</div>
 <h2 class="anm" style="color:var(--tx)">Nega Putra Riyanto</h2>
 <p class="asub">// Production Foreman · FP Division</p>
 <div class="agr"><div><small>Divisi</small><b>Further Processing</b></div><div><small>Perusahaan</small><b>PT. CPI Cicalengka</b></div><div><small>Role</small><b>Production Foreman</b></div><div><small>Bidang</small><b>IT · Self-taught</b></div></div>
-<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.09 · 2026</span></div>
+<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.14 · 2026</span></div>
 <div class="aft">Founder &amp; Creative Director · <b>Tech Corner</b></div>
 </div></div>
 <div class="abt" id="setd" hidden role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="abc2" style="text-align:left">
@@ -309,7 +315,7 @@ var PRODUK=[
  "Okey Stikie 1kg","Okey Stikie 500gr",
  "Fiesta ABC 400gr","Fiesta ABC 200gr","Champ ABC 450gr","Champ ABC 225gr",
  "Champ Crunchy 450gr","Champ Crunchy 225gr","Fiesta Bubble 400gr",
- "Champ Coin 900gr","Champ Coin 450gr","Akumo Coin 500gr","Akumo Coin 200gr",
+ "Champ Coin 900gr","Champ Coin 450gr","Champ Coin 200gr","Akumo Coin 500gr","Akumo Coin 200gr",
  "Asimo Nugget 1Kg","Asimo Nugget 500gr","Asimo Nugget 250gr",
  "Okey Nugget 1kg","Okey Nugget 500gr",
  "Chicken Nugget Hachi Grill 1 Kg","Shake Shake Chicken Nugget 1 Kg"
@@ -327,7 +333,7 @@ var PRODUK_RHEON=["Fiesta Cheesy Bombs 400 gr","Fiesta Cheesy Lover 400 gr"];
 /* Supply Utility Forming: tiap card = satu pesan. Semua jam dihitung dari jam Input Fryer.
    tanggal pesan = tanggal master (dd = geser hari, default 0). tof = selisih menit Input Fryer dari drum master
    (0 = sama dengan master, 60 = 1 jam lebih lambat). kind = judul card (jam acuan: Input Fryer / Input Roasting). off/t = selisih menit dari Input Fryer.
-   night:true = ditambah keterangan "<hari> malam". */
+   night:true = tidak dipakai lagi (keterangan "<hari> malam" dihapus, hanya jam yang ditulis). */
 var SUP_START=[
   {label:"Start heating fryer",off:-60,night:true,nl:true},
   {label:"Start Input fryer",off:0},
@@ -543,8 +549,8 @@ function build(tm,idx){
 function mkProdukBlock(cfg){
   var root=document.createElement("div");
   root.innerHTML=
-   '<div class="card psel" hidden><div class="chead"><div class="head pttl"></div><div class="abc"><button class="sg">Gramasi</button><button class="sn">Nama Produk</button></div></div><ul class="sl"></ul></div>'+
-   '<div class="card"><button class="sec ptog" style="width:100%;text-align:left"></button>'+
+   '<div class="card psel" hidden><div class="chead"><div class="head pttl"></div><div class="abc"><button class="sg" type="button"></button><button class="sn" type="button"></button></div></div><ul class="sl"></ul></div>'+
+   '<div class="card"><button class="sec ptog" type="button" aria-label="Tampilkan atau sembunyikan list produk" style="width:100%;display:flex;justify-content:center"></button>'+
    '<div class="pbody" hidden><div class="row" style="margin-top:10px"><button class="sec pall">Pilih Semua</button><button class="sec pnone">Hapus Semua</button></div><div class="plegend" hidden></div><div class="plist"></div></div></div>';
   var q=function(c){return root.querySelector(c)};
   var items=cfg.data.map(function(n,i){
@@ -556,8 +562,25 @@ function mkProdukBlock(cfg){
   // warna menurut bentuk (khusus Forming)
   var SHAPES=[["stick","Stick",/stik|stick/i],["abc","ABC",/\babc\b/i],["coin","Coin",/coin/i],["crunchy","Crunchy",/crunchy|bubble/i],["nugget","Nugget",/nugget/i]];
   function shapeOf(n){if(cfg.tag!=="Forming")return null;if(/^(asimo|okey)\s+nugget/i.test(n))return"coin";for(var i=0;i<SHAPES.length;i++)if(SHAPES[i][2].test(n))return SHAPES[i][0];return null}
-  function togLabel(){q(".ptog").textContent=(open?"▲ Sembunyikan":"▼ Tampilkan")+" List Produk "+cfg.tag+" · "+sel.length+" dipilih dari "+items.length}
-  q(".ptog").onclick=function(){open=!open;q(".pbody").hidden=!open;togLabel()};
+  function togLabel(){var b=q(".ptog");b.setAttribute("aria-expanded",open?"true":"false");if(!b.firstChild)b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'}
+  /* buka/tutup list produk dengan animasi tinggi + fade */
+  var anim=0;
+  function setOpen(v){
+    var b=q(".pbody"),from;open=v;togLabel();
+    if(anim){clearTimeout(anim);anim=0}
+    if(v){
+      from=b.hidden?0:b.offsetHeight;b.hidden=false;
+      var to=b.scrollHeight;b.style.height=from+"px";b.style.opacity=from?"1":"0";void b.offsetHeight;
+      b.style.height=to+"px";b.style.opacity="1";
+      anim=setTimeout(function(){b.style.height="";b.style.opacity="";anim=0},320);
+    }else{
+      from=b.offsetHeight;b.style.height=from+"px";void b.offsetHeight;
+      b.style.height="0px";b.style.opacity="0";
+      anim=setTimeout(function(){b.hidden=true;b.style.height="";b.style.opacity="";anim=0},320);
+    }
+  }
+  q(".ptog").onclick=function(){setOpen(!open)};
+  togLabel();
   try{
     var sv=JSON.parse(localStorage.getItem(cfg.key)||"null");
     if(sv)sv.forEach(function(x){for(var i=0;i<items.length;i++)if(items[i].name==x[0]){sel.push({id:i,q:Math.max(1,parseInt(x[1])||1)});break}});
@@ -611,20 +634,28 @@ function mkProdukBlock(cfg){
   // daftar terpilih (bisa digeser)
   var ul=q(".sl");
   function sortLabels(){
-    q(".sg").textContent="Gramasi"+(sk=="g"?(sd<0?" ↓":" ↑"):"");
-    q(".sn").textContent="Nama Produk"+(sk=="n"?(sd>0?" A–Z":" Z–A"):"");
+    /* tombol urut berupa ikon: gramasi (besar-kecil / kecil-besar) dan nama (A-Z / Z-A) */
+    var ic=function(p){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
+    var gAsc=sk=="g"&&sd>0,nZ=sk=="n"&&sd<0;
+    q(".sg").innerHTML=ic(gAsc?'<path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="M11 12h4"/><path d="M11 16h7"/><path d="M11 20h10"/>':'<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/>');
+    q(".sn").innerHTML=ic(nZ?'<path d="m3 16 4 4 4-4"/><path d="M7 4v16"/><path d="M15 4h5l-5 6h5"/><path d="M15 20v-3.5a2.5 2.5 0 0 1 5 0V20"/><path d="M20 18h-5"/>':'<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M20 8h-5"/><path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"/><path d="M15 14h5l-5 6h5"/>');
+    var tg1="Urutkan gramasi: "+(gAsc?"kecil ke besar":"besar ke kecil"),tn1="Urutkan nama produk: "+(nZ?"Z–A":"A–Z");
+    q(".sg").title=tg1;q(".sg").setAttribute("aria-label",tg1);q(".sg").setAttribute("aria-pressed",sk=="g"?"true":"false");
+    q(".sn").title=tn1;q(".sn").setAttribute("aria-label",tn1);q(".sn").setAttribute("aria-pressed",sk=="n"?"true":"false");
     q(".sg").className=sk=="g"?"sg on":"sg";q(".sn").className=sk=="n"?"sn on":"sn";
   }
+  function batchTotal(){return sel.reduce(function(a,z){return a+z.q},0)}
+  function updTitle(){var t=q(".pttl");t.textContent=cfg.ttl+" ("+sel.length+")";var sp=document.createElement("span");sp.className="bt";sp.textContent="· "+batchTotal()+" batch";t.appendChild(sp)}
   function renderSel(){
     togLabel();
-    q(".psel").hidden=!sel.length;q(".pttl").textContent=cfg.ttl+" ("+sel.length+")";
+    q(".psel").hidden=!sel.length;updTitle();
     ul.innerHTML="";
     sel.forEach(function(s){
       var it=items[s.id],li=document.createElement("li");li.className="si";li.dataset.id=s.id;var shp=shapeOf(it.name);if(shp)li.className="si sh sh-"+shp;
       var hd=document.createElement("span");hd.className="hd";hd.textContent="⋮⋮";hd.title="Geser untuk mengubah urutan";
       var nm=document.createElement("span");nm.className="nm";nm.textContent=it.name;
       var qi=document.createElement("input");qi.type="number";qi.min="1";qi.value=s.q;qi.setAttribute("inputmode","numeric");
-      qi.oninput=function(){s.q=Math.max(1,parseInt(qi.value)||1);persist()};
+      qi.oninput=function(){s.q=Math.max(1,parseInt(qi.value)||1);persist();updTitle()};
       var x=document.createElement("button");x.className="x";x.textContent="×";x.title="Hapus";
       x.onclick=function(){sel=sel.filter(function(z){return z!==s});syncBoxes();renderSel();persist()};
       hd.addEventListener("pointerdown",function(e){startDrag(e,li)});
@@ -792,16 +823,16 @@ function buildSupply(tm,idx){
   function dateOf(c){var d=pd(tgt.value);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+(c.dd||0))}
   function tt(c,o){var m=(((MASTER+(tm.tof||0)+c.tof+o)%1440)+1440)%1440;return pad(Math.floor(m/60))+"."+pad(m%60)}
   function lines(c){
-    var d=dateOf(c),hr=HARI[d.getDay()],mal=hr+" malam",L=S.intro.slice();
+    var d=dateOf(c),hr=HARI[d.getDay()],L=S.intro.slice();
     L.push("","*"+hr+" "+d.getDate()+" "+BLN[d.getMonth()]+" "+d.getFullYear()+"*","");
     c.start.forEach(function(x){
-      if(x.nl){L.push(x.label+" :");L.push(tt(c,x.off)+(x.night?" "+mal:""))}
-      else L.push(x.label+" : "+tt(c,x.off)+(x.night?" "+mal:""));
+      if(x.nl){L.push(x.label+" :");L.push(tt(c,x.off))}
+      else L.push(x.label+" : "+tt(c,x.off));
     });
     L.push("","Mohon untuk di support kebutuhan :");
     c.groups.forEach(function(g,gi){
       L.push("*"+g.name+"*");
-      g.items.forEach(function(it){L.push("- "+tt(c,it.t)+(g.night?" ("+mal+")":"")+" : "+it.label)});
+      g.items.forEach(function(it){L.push("- "+tt(c,it.t)+" : "+it.label)});
       if(gi<c.groups.length-1)L.push("");
     });
     return L;
