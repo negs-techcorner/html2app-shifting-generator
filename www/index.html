@@ -118,11 +118,11 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
 <div class="abt" id="about" hidden role="dialog" aria-modal="true" aria-label="Tentang aplikasi"><div class="abc2">
 <button class="abx" id="aboutx" type="button" aria-label="Tutup">✕</button>
 <div class="aav"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<div class="abg">● V.1.06 · Developer</div>
+<div class="abg">● V.1.09 · Developer</div>
 <h2 class="anm" style="color:var(--tx)">Nega Putra Riyanto</h2>
 <p class="asub">// Production Foreman · FP Division</p>
 <div class="agr"><div><small>Divisi</small><b>Further Processing</b></div><div><small>Perusahaan</small><b>PT. CPI Cicalengka</b></div><div><small>Role</small><b>Production Foreman</b></div><div><small>Bidang</small><b>IT · Self-taught</b></div></div>
-<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.06 · 2026</span></div>
+<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.09 · 2026</span></div>
 <div class="aft">Founder &amp; Creative Director · <b>Tech Corner</b></div>
 </div></div>
 <div class="abt" id="setd" hidden role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="abc2" style="text-align:left">
@@ -143,55 +143,55 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
    offset = selisih menit bagian itu dari Op. (60 = 1 jam lebih lambat). */
 var RHEON=[
  {name:"Op. Rheon",offset:0,shifts:[
+  {people:["Yusup Rahman","Dani R"]},
   {people:["Feri Eka","Yusup H"]},
-  {people:["Deden G","Ahmad H"]},
-  {people:["Yusup Rahman","Dani R"]}]},
+  {people:["Deden G","Ahmad H"]}]},
  {name:"Manual Breader Rheon",offset:60,shifts:[
+  {people:["Fikri","Andri M","Ulpa S","Rina M"]},
   {people:["Wulan N","Eva F","Taufik","M Rizky MP"]},
-  {people:["Nur'aeni","Ema S","Fajar Abdul","Asep Rohmat"]},
-  {people:["Fikri","Andri M","Ulpa S","Rina M"]}]},
+  {people:["Nur'aeni","Ema S","Fajar Abdul","Asep Rohmat"]}]},
  {name:"Sortir",offset:60,shifts:[
+  {people:["Fanny R"]},
   {people:["Ica S"]},
-  {people:["Desi S"]},
-  {people:["Fanny R"]}]},
+  {people:["Desi S"]}]},
  {name:"Cartoning",offset:60,shifts:[
+  {people:["Nurani D","Siti N"]},
   {people:["Sintia A","Reka A"]},
-  {people:["Angga","Ariansyah"]},
-  {people:["Nurani D","Siti N"]}]}
+  {people:["Angga","Ariansyah"]}]}
 ];
 var FLA=[
  {name:"Op. Fla",offset:0,shifts:[
+  {people:["Andi S"]},
   {people:["Egi"]},
-  {people:["Lyo"]},
-  {people:["Andi S"]}]}
+  {people:["Lyo"]}]}
 ];
 var MHW=[
  {name:"",offset:0,shifts:[
+  {people:["Ujang","Krismon","Kristanti (Support MHW)"]},
   {people:["Tedi","Rizki","Neneng (Support MHW)"]},
-  {people:["Danar","Robi","Dewi (Support MHW)"]},
-  {people:["Ujang","Krismon","Kristanti (Support MHW)"]}]}
+  {people:["Danar","Robi","Dewi (Support MHW)"]}]}
 ];
 var FP=[
  {name:"Bowlcutter, Grinder, Unimix",offset:0,rp:true,shifts:[
-  {people:["Perry I","Indra","Ridho"]},
-  {people:["Dadi","Renal","M Rava"]},
-  {people:["Raden","M Dendi","Deden S"]}]},
+  {people:["M Dendi","Deden S","Raden"]},
+  {people:["Renal","Ridho","Perry I"]},
+  {people:["Indra","M Rava","Dadi"]}]},
  {name:"Revo, Fryer",offset:0,shifts:[
+  {people:["Ilham","Budi K"]},
   {people:["Rizal M","Alvi"]},
-  {people:["Asep K","Andri R"]},
-  {people:["Ilham","Budi K"]}]},
+  {people:["Asep K","Andri R"]}]},
  {name:"MD, CW & Koordinator Cartoning",offset:0,shifts:[
+  {people:["Soni"]},
   {people:["Ade I"]},
-  {people:["Dzikri M"]},
-  {people:["Soni"]}]},
+  {people:["Dzikri M"]}]},
  {name:"Sortir",offset:0,shifts:[
+  {people:["Riska"]},
   {people:["Indika"]},
-  {people:["Teti"]},
-  {people:["Riska"]}]},
+  {people:["Teti"]}]},
  {name:"Cartoning",offset:0,shifts:[
+  {people:["Perry G","Dini","Rahma","Ikbal","Moh Wahyu","Asep S"]},
   {people:["Ina S","Jamal","Roma","Bella","Lia","Kania"]},
-  {people:["M Rifki Z","Ade R","Windy","Yesi","Yunita","Dedi R"]},
-  {people:["Perry G","Dini","Rahma","Ikbal","Moh Wahyu","Asep S"]}]}
+  {people:["M Rifki Z","Ade R","Windy","Yesi","Yunita","Dedi R"]}]}
 ];
 /* Supporting: jam masuk awal bagian mengikuti Foreman (drum master, default 21.00).
    gaps = selisih menit dari shift ke shift berikutnya, sesuai jadwal asli (540 = 9 jam).
@@ -200,31 +200,31 @@ var FP=[
    night:false = tanpa label "(... Malam)" walau jamnya malam. fixed:true = tanpa rolling shift (di bagian: seluruh bagian; di satu shift: orang di shift itu tetap di jamnya). */
 var SUP=[
  {name:"Foreman/KR",offset:0,gaps:[480,480],rp:true,hd:true,shifts:[
+  {people:["Ahmad S","Nega"]},
   {people:["Agung S","Andri A"]},
-  {people:["M Ramdani","Dame"]},
-  {people:["Ahmad S","Nega"]}]},
+  {people:["M Ramdani","Dame"]}]},
  {name:"Seasoning",offset:0,lateAdd:120,gaps:[600,120,360],shifts:[
+  {people:["Agus S"]},
   {people:["Bujiyono"]},
-  {people:["Handri"]},
   {fixed:true,people:["Dicky S"]},
-  {people:["Agus S"]}]},
+  {people:["Handri"]}]},
  {name:"Chillroom",offset:0,lateAdd:120,gaps:[600,120,360],shifts:[
+  {people:["Aril"]},
   {people:["Rifki"]},
-  {people:["Fatwa"]},
   {fixed:true,people:["Agung Y"]},
-  {people:["Aril"]}]},
+  {people:["Fatwa"]}]},
  {name:"Drystore",offset:0,gaps:[480,180,420],shifts:[
+  {people:["Dandi"]},
   {people:["Ivan"]},
-  {people:["Wandi W"]},
   {fixed:true,people:["Eem"]},
-  {people:["Dandi"]}]},
+  {people:["Wandi W"]}]},
  {name:"Checker FG",offset:0,shifts:[
   {t:360,people:["Dindin P"]},
   {t:1080,night:false,people:["Ria E"]}]},
  {name:"Checker Produksi",offset:0,shifts:[
-  {t:300,people:["Faizal P"]},
-  {t:780,people:["Sila D"]},
-  {t:1260,night:false,people:["Rafi N"]}]}
+  {t:300,people:["Rafi N"]},
+  {t:780,people:["Faizal P"]},
+  {t:1260,night:false,people:["Sila D"]}]}
 ];
 /* name:"" = tanpa judul bagian. nl:true = tanggal ditulis di baris kedua judul.
    hd:true = hari Sabtu otomatis sistem setengah hari: 6 slot tiap 5 jam mulai Jumat malam (jam master), urutan orang = urutan jadwal minggu itu.
@@ -235,25 +235,25 @@ var SUP=[
    Dipasang di tim (MHW) atau di satu bagian saja (FP: Bowlcutter, Grinder, Unimix; Supporting: Foreman/KR). */
 var THUMB=[
  {name:"Op. Thumbling",offset:0,shifts:[
-  {people:["Sansan","Indra","Egi"]},
-  {people:["Dadi","Renal","Lyo"]},
-  {people:["M Dendi","Deden S","Andi S"]}]}
+  {people:["M Dendi","Deden S","Andi S"]},
+  {people:["Sansan","Renal","Egi"]},
+  {people:["Dadi","Indra","Lyo"]}]}
 ];
 /* defOff = nama yang otomatis OFF (Thumbling: Egi, Lyo, Andi S). Nama yang dikeluarkan dari daftar ini otomatis jadi ON, nama yang ditambahkan jadi OFF. legacyDef = daftar default versi lama untuk migrasi. Klik nama untuk masuk; pilihan yang sudah kamu atur sendiri tidak ditimpa. */
 /* NF1 (Input Nonforming Line IQF 1): jam shift pertama = drum master (tof:0), jam berikutnya +8 jam. Atur drum ke 22.06 untuk 22.06, 06.06, 14.06. */
 var NF1=[
  {name:"Manual Breader & Input Nonforming",offset:0,shifts:[
+  {people:["Yusup Rahman","Aji P","Dani R","Andri M"]},
   {people:["Feri Eka","Yusup H","Taufik","M Rizky MP"]},
-  {people:["Deden G","Ahmad H","Fajar Abdul","Asep Rohmat"]},
-  {people:["Yusup Rahman","Aji P","Dani R","Andri M"]}]},
+  {people:["Deden G","Ahmad H","Fajar Abdul","Asep Rohmat"]}]},
  {name:"Sortir",offset:0,shifts:[
+  {people:["Fanny R"]},
   {people:["Ica S"]},
-  {people:["Desi S"]},
-  {people:["Fanny R"]}]},
+  {people:["Desi S"]}]},
  {name:"Cartoning",offset:0,shifts:[
+  {people:["Nurani D","Siti N","Ulpa S","Rina M"]},
   {people:["Sintia A","Reka A","Wulan N","Eva F"]},
-  {people:["Angga","Ariansyah","Nur'aeni","Ema S"]},
-  {people:["Nurani D","Siti N","Ulpa S","Rina M"]}]}
+  {people:["Angga","Ariansyah","Nur'aeni","Ema S"]}]}
 ];
 /* NF2: tiga card seperti FP (FP, MD/CW/Koordinator, Packing). Jam shift pertama = drum master. */
 var NF2=[
@@ -277,25 +277,25 @@ var NF2=[
 /* Repack: tiga card tim (A, B, C), masing-masing berisi semua bagian di jamnya sendiri (groups dengan sh = nomor shift). Jam shift pertama = jam drum master (tof:0), mingguan ikut rolling. */
 var REPACK=[
  {name:"Bongkar & Transfer Kentang",offset:0,shifts:[
+  {people:["Raden","Budi K","Ilham","Fikri"]},
   {people:["Rizal M","Alvi","Ridho","Perry I"]},
-  {people:["M Rava","Asep K","Andri R"]},
-  {people:["Raden","Budi K","Ilham","Fikri"]}]},
+  {people:["M Rava","Asep K","Andri R"]}]},
  {name:"Operator MHW / Kawashima",offset:0,shifts:[
+  {people:["Ujang","Krismon"]},
   {people:["Tedi","Rizki"]},
-  {people:["Robi","Danar"]},
-  {people:["Ujang","Krismon"]}]},
+  {people:["Robi","Danar"]}]},
  {name:"Input Bucket Elevator",offset:0,shifts:[
+  {people:["Kristanti","Ikbal"]},
   {people:["Neneng","Jamal"]},
-  {people:["Dewi","Dedi R"]},
-  {people:["Kristanti","Ikbal"]}]},
+  {people:["Dewi","Dedi R"]}]},
  {name:"MD, CW & Koordinator Cartoning",offset:0,shifts:[
+  {people:["Soni"]},
   {people:["Ade I"]},
-  {people:["Dzikri M"]},
-  {people:["Soni"]}]},
+  {people:["Dzikri M"]}]},
  {name:"Cartoning",offset:0,shifts:[
+  {people:["Perry G","Moh Wahyu","Asep S","Dini","Rahma","Riska"]},
   {people:["Ina S","Roma","Bella","Lia","Kania","Indika"]},
-  {people:["M Rifki Z","Ade R","Windy","Yesi","Yunita","Teti"]},
-  {people:["Perry G","Moh Wahyu","Asep S","Dini","Rahma","Riska"]}]}
+  {people:["M Rifki Z","Ade R","Windy","Yesi","Yunita","Teti"]}]}
 ];
 /* Daftar produk Forming (halaman Produk). Tambah/ubah produk di sini; gramasi terbaca otomatis dari nama (gr / kg). */
 var PRODUK=[
@@ -363,15 +363,15 @@ var SUPPLY={
 };
 /* Tambah tim baru = tambah satu baris di TEAMS (halaman baru muncul otomatis). Urutan baris = urutan tab; Supply sengaja paling akhir. */
 var TEAMS=[
- {id:"rheon",abc:true,label:"Rheon",title:"Berikut Jadwal tim Rheon",base:"2026-11-10",tof:0,groups:[{label:"MP Rheon",title:"Berikut Jadwal tim MP Rheon",sections:[0,1]},{label:"Packing Rheon",title:"Berikut Jadwal tim Packing Rheon",sections:[2,3]}],data:RHEON},
- {id:"fla",abc:true,label:"Fla",title:"Berikut Jadwal tim Fla",base:"2026-11-10",tof:0,data:FLA},
- {id:"mhw",abc:true,label:"MHW",title:"Berikut Jadwal tim MHW, Kawashima & IQF",nl:true,rp:true,hd:true,sup:/\(Support MHW\)$/,supName:"Support MHW",base:"2026-11-10",tof:0,data:MHW},
- {id:"fp",abc:true,label:"FP",title:"Berikut Jadwal tim FP",base:"2026-11-10",tof:0,groups:[{label:"MP",title:"Berikut Jadwal tim MP",sections:[0,1]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[2]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[3,4]}],data:FP},
- {id:"sup",label:"Support",title:"Berikut Jadwal Supporting",base:"2026-11-10",tof:0,data:SUP},
- {id:"thumb",abc:true,label:"Thumbling",title:"Berikut Jadwal tim Thumbling",base:"2026-11-14",tof:0,defOff:["Egi","Lyo","Andi S"],legacyDef:["Perry","Egi","Fikri","Lyo","Dendi","Andi S","Sansan"],data:THUMB},
- {id:"nf1",abc:true,label:"NF1",title:"Berikut Jadwal tim Input Nonforming Line IQF 1",base:"2026-11-14",tof:0,data:NF1},
- {id:"nf2",abc:true,label:"NF2",title:"Berikut Jadwal tim Input Nonforming",base:"2026-11-15",tof:0,groups:[{label:"FP",title:"Berikut Jadwal tim FP",sections:[0]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[1]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[2,3]}],data:NF2},
- {id:"repack",abc:true,label:"Repack",title:"Berikut Jadwal tim Repack",base:"2026-11-29",tof:0,defOff:["Ridho","Perry I","Andri R","Ilham","Fikri"],groups:[{label:"A",title:"Berikut Jadwal tim Repack",sh:0,sections:[0,1,2,3,4]},{label:"B",title:"Berikut Jadwal tim Repack",sh:1,sections:[0,1,2,3,4]},{label:"C",title:"Berikut Jadwal tim Repack",sh:2,sections:[0,1,2,3,4]}],data:REPACK},
+ {id:"rheon",abc:true,label:"Rheon",title:"Berikut Jadwal tim Rheon",base:"2026-12-06",tof:0,groups:[{label:"MP Rheon",title:"Berikut Jadwal tim MP Rheon",sections:[0,1]},{label:"Packing Rheon",title:"Berikut Jadwal tim Packing Rheon",sections:[2,3]}],data:RHEON},
+ {id:"fla",abc:true,label:"Fla",title:"Berikut Jadwal tim Fla",base:"2026-12-06",tof:0,data:FLA},
+ {id:"mhw",abc:true,label:"MHW",title:"Berikut Jadwal tim MHW, Kawashima & IQF",nl:true,rp:true,hd:true,sup:/\(Support MHW\)$/,supName:"Support MHW",base:"2026-12-06",tof:0,data:MHW},
+ {id:"fp",abc:true,label:"FP",title:"Berikut Jadwal tim FP",base:"2026-12-06",tof:0,groups:[{label:"MP",title:"Berikut Jadwal tim MP",sections:[0,1]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[2]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[3,4]}],data:FP},
+ {id:"sup",abc:true,abFix:true,label:"Support",title:"Berikut Jadwal Supporting",base:"2026-12-06",tof:0,data:SUP},
+ {id:"thumb",abc:true,label:"Thumbling",title:"Berikut Jadwal tim Thumbling",base:"2026-12-06",tof:0,defOff:["Egi","Lyo","Andi S"],legacyDef:["Perry","Egi","Fikri","Lyo","Dendi","Andi S","Sansan"],data:THUMB},
+ {id:"nf1",abc:true,label:"NF1",title:"Berikut Jadwal tim Input Nonforming Line IQF 1",base:"2026-12-06",tof:0,data:NF1},
+ {id:"nf2",abc:true,label:"NF2",title:"Berikut Jadwal tim Input Nonforming",base:"2026-12-06",tof:0,groups:[{label:"FP",title:"Berikut Jadwal tim FP",sections:[0]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[1]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[2,3]}],data:NF2},
+ {id:"repack",abc:true,label:"Repack",title:"Berikut Jadwal tim Repack",base:"2026-12-06",tof:0,defOff:["Ridho","Perry I","Andri R","Ilham","Fikri"],groups:[{label:"A",title:"Berikut Jadwal tim Repack",sh:0,sections:[0,1,2,3,4]},{label:"B",title:"Berikut Jadwal tim Repack",sh:1,sections:[0,1,2,3,4]},{label:"C",title:"Berikut Jadwal tim Repack",sh:2,sections:[0,1,2,3,4]}],data:REPACK},
  {id:"overtime",label:"Overtime",type:"overtime"},
  {id:"produk",label:"Produk",type:"produk",data:PRODUK,data2:PRODUK_NF,data3:PRODUK_RHEON},
  {id:"supply",label:"Supply",type:"supply",tof:0,data:SUPPLY}
@@ -444,7 +444,8 @@ function build(tm,idx){
   function timeText(s,j,d){var m=mins(s,j,d),h=Math.floor(m/60),nt=s.shifts[j].night;return pad(h)+"."+pad(m%60)+((nt===undefined?h>=18:nt)?" ("+HARI[(d.getDay()+6)%7]+" Malam)":"")}
   function headText(d,ti){return (ti||tm.title)+(tm.nl?"\n":", ")+HARI[d.getDay()]+" "+d.getDate()+" "+BLN[d.getMonth()]+" "+d.getFullYear()}
 
-  function shOn(sf,j){var k=sf.ab!=null?sf.ab:j;return !(tm.sh&&tm.sh[k]===false)}
+  /* abFix (Support): nama non shift (fixed) ikut A; slot lain berurutan A, B, C sesuai urutan shift yang berotasi */
+  function shOn(sf,j,arr){var k=sf.ab;if(k==null){k=j;if(tm.abFix&&arr){if(sf.fixed)k=0;else{k=0;for(var i=0;i<j;i++)if(!arr[i].fixed)k++}}}return !(tm.sh&&tm.sh[k]===false)}
   function cdata(){
     var d=pd(tgt.value),sat=d.getDay()==6;
     if(!sat&&!tm.sup)return tm.data;
@@ -485,7 +486,7 @@ function build(tm,idx){
         if(!s.shifts.some(shOn))return;
         if(s.name&&!g.hn){var t2=document.createElement("h2");t2.textContent=s.name;c.appendChild(t2)}
         s.shifts.forEach(function(sf,j){
-          if(!shOn(sf,j))return;
+          if(!shOn(sf,j,s.shifts))return;
           if(g.sh!=null&&j!==g.sh)return;
           var t=document.createElement("div");t.className="t";t.textContent=timeText(s,j,d);c.appendChild(t);
           var w=document.createElement("div");w.className="chips";
@@ -508,7 +509,7 @@ function build(tm,idx){
       if(!s.shifts.some(shOn))return;
       if(s.name&&!(g&&g.hn))o.push("*"+s.name+"*");
       s.shifts.forEach(function(sf,j){
-        if(!shOn(sf,j))return;
+        if(!shOn(sf,j,s.shifts))return;
         if(g&&g.sh!=null&&j!==g.sh)return;
         o.push(timeText(s,j,d));
         var p=group(s,j).filter(function(x){return !tm.off[x]});
