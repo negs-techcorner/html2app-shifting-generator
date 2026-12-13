@@ -42,7 +42,7 @@ h2{font-size:13px;margin:0 0 8px;color:var(--ac)}
 .abc button.on{background:var(--ac);color:var(--acx)}
 .pi.sh,.si.sh{border-left:4px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 85%);padding-left:8px}
 .si.sh{padding-left:8px}
-.sh-nugget{--c:#f59e0b}.sh-stick{--c:#3b82f6}.sh-abc{--c:#a855f7}.sh-coin{--c:#14b8a6}.sh-crunchy{--c:#ef4444}
+.sh-nugget{--c:#f59e0b}.sh-stick{--c:#3b82f6}.sh-abc{--c:#a855f7}.sh-coin{--c:#14b8a6}.sh-crunchy{--c:#ef4444}.sh-frying{--c:#eab308}.sh-roasted{--c:#c2410c}.sh-bubble{--c:#06b6d4}.sh-breadcrumbs{--c:#b45309}
 .plegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .plegend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);border:1px solid var(--bd);border-radius:999px;padding:3px 10px;cursor:pointer;user-select:none;-webkit-user-select:none}
 .plegend span.on{border-color:var(--c,var(--ac));background:color-mix(in srgb,var(--c,var(--ac)) 18%,transparent);color:var(--tx)}
@@ -124,11 +124,11 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
 <div class="abt" id="about" hidden role="dialog" aria-modal="true" aria-label="Tentang aplikasi"><div class="abc2">
 <button class="abx" id="aboutx" type="button" aria-label="Tutup">✕</button>
 <div class="aav"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<div class="abg">● V.1.14 · Developer</div>
+<div class="abg">● V.1.17 · Developer</div>
 <h2 class="anm" style="color:var(--tx)">Nega Putra Riyanto</h2>
 <p class="asub">// Production Foreman · FP Division</p>
 <div class="agr"><div><small>Divisi</small><b>Further Processing</b></div><div><small>Perusahaan</small><b>PT. CPI Cicalengka</b></div><div><small>Role</small><b>Production Foreman</b></div><div><small>Bidang</small><b>IT · Self-taught</b></div></div>
-<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.14 · 2026</span></div>
+<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.17 · 2026</span></div>
 <div class="aft">Founder &amp; Creative Director · <b>Tech Corner</b></div>
 </div></div>
 <div class="abt" id="setd" hidden role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="abc2" style="text-align:left">
@@ -326,7 +326,7 @@ var PRODUK_NF=[
  "Fiesta Karage 400 gr","Fiesta Karage 225 gr","Fiesta Delistripe 400 gr",
  "Fiesta Schnitzel 400 gr","Fiesta Spicy Karage 400 gr","Fiesta Crispy Crunch 300 gr",
  "Fiesta Pokpok 400 gr","Family Mart Karage","AEON Karage",
- "Hangry Chicken Katsu","Bakmi GM Katsu"
+ "Hangry Chicken Katsu","Bakmi GM Katsu","ISO Ide Katsu"
 ];
 /* Daftar produk Rheon (halaman Produk, card ketiga). */
 var PRODUK_RHEON=["Fiesta Cheesy Bombs 400 gr","Fiesta Cheesy Lover 400 gr"];
@@ -373,7 +373,7 @@ var TEAMS=[
  {id:"fla",abc:true,label:"Fla",title:"Berikut Jadwal tim Fla",base:"2026-12-06",tof:0,data:FLA},
  {id:"mhw",abc:true,label:"MHW",title:"Berikut Jadwal tim MHW, Kawashima & IQF",nl:true,rp:true,hd:true,sup:/\(Support MHW\)$/,supName:"Support MHW",base:"2026-12-06",tof:0,data:MHW},
  {id:"fp",abc:true,label:"FP",title:"Berikut Jadwal tim FP",base:"2026-12-06",tof:0,groups:[{label:"MP",title:"Berikut Jadwal tim MP",sections:[0,1]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[2]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[3,4]}],data:FP},
- {id:"sup",abc:true,abFix:true,label:"Support",title:"Berikut Jadwal Supporting",base:"2026-12-06",tof:0,data:SUP},
+ {id:"sup",abc:true,abFix:true,label:"Support",title:"Berikut Jadwal Supporting",base:"2026-12-06",tof:0,groups:[{label:"Foreman/KR",title:"Berikut Jadwal Foreman/KR",sections:[0]},{label:"Support",title:"Berikut Jadwal Supporting",sections:[1,2,3,4,5]}],data:SUP},
  {id:"thumb",abc:true,label:"Thumbling",title:"Berikut Jadwal tim Thumbling",base:"2026-12-06",tof:0,defOff:["Egi","Lyo","Andi S"],legacyDef:["Perry","Egi","Fikri","Lyo","Dendi","Andi S","Sansan"],data:THUMB},
  {id:"nf1",abc:true,label:"NF1",title:"Berikut Jadwal tim Input Nonforming Line IQF 1",base:"2026-12-06",tof:0,data:NF1},
  {id:"nf2",abc:true,label:"NF2",title:"Berikut Jadwal tim Input Nonforming",base:"2026-12-06",tof:0,groups:[{label:"FP",title:"Berikut Jadwal tim FP",sections:[0]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[1]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[2,3]}],data:NF2},
@@ -559,9 +559,11 @@ function mkProdukBlock(cfg){
     return {id:i,name:n,g:g,base:m?n.replace(m[0],"").replace(/\s+/g," ").trim():n};
   });
   var sel=[],sk=null,sd=1,boxes={},open=false;
-  // warna menurut bentuk (khusus Forming)
-  var SHAPES=[["stick","Stick",/stik|stick/i],["abc","ABC",/\babc\b/i],["coin","Coin",/coin/i],["crunchy","Crunchy",/crunchy|bubble/i],["nugget","Nugget",/nugget/i]];
-  function shapeOf(n){if(cfg.tag!=="Forming")return null;if(/^(asimo|okey)\s+nugget/i.test(n))return"coin";for(var i=0;i<SHAPES.length;i++)if(SHAPES[i][2].test(n))return SHAPES[i][0];return null}
+  // warna menurut bentuk (Forming) atau proses (Nonforming: Roasted = Spicy Wings, Spicy Chick, Fried Chicken; selain itu Frying)
+  var ROASTED=/spicy wing|spicy chick|fried chicken/i;
+  var SHAPES=cfg.tag==="Rheon"?[["bubble","Bubble",/bomb/i],["breadcrumbs","Breadcrumbs",/./]]:cfg.tag==="Nonforming"?[["frying","Frying",/./],["roasted","Roasted",ROASTED]]:[["stick","Stick",/stik|stick/i],["abc","ABC",/\babc\b/i],["coin","Coin",/coin/i],["crunchy","Crunchy",/crunchy|bubble/i],["nugget","Nugget",/nugget/i]];
+  var HASSH=cfg.tag==="Forming"||cfg.tag==="Nonforming"||cfg.tag==="Rheon";
+  function shapeOf(n){if(cfg.tag==="Rheon")return /bomb/i.test(n)?"bubble":"breadcrumbs";if(cfg.tag==="Nonforming")return ROASTED.test(n)?"roasted":"frying";if(cfg.tag!=="Forming")return null;if(/^(asimo|okey)\s+nugget/i.test(n))return"coin";for(var i=0;i<SHAPES.length;i++)if(SHAPES[i][2].test(n))return SHAPES[i][0];return null}
   function togLabel(){var b=q(".ptog");b.setAttribute("aria-expanded",open?"true":"false");if(!b.firstChild)b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'}
   /* buka/tutup list produk dengan animasi tinggi + fade */
   var anim=0;
@@ -599,9 +601,9 @@ function mkProdukBlock(cfg){
     chips.forEach(function(c){c.el.classList.toggle("on",c.k==null?!fl.length:fl.indexOf(c.k)>=0)});
     q(".pall").textContent=fl.length?"Pilih yang tampil":"Pilih Semua";
     q(".pnone").textContent=fl.length?"Hapus yang tampil":"Hapus Semua";
-    if(cfg.tag==="Forming")try{localStorage.setItem(cfg.key+"Filter",JSON.stringify(fl))}catch(e){}
+    if(HASSH)try{localStorage.setItem(cfg.key+"Filter",JSON.stringify(fl))}catch(e){}
   }
-  if(cfg.tag==="Forming"){var lg=q(".plegend");lg.hidden=false;
+  if(HASSH){var lg=q(".plegend");lg.hidden=false;
     try{var f0=JSON.parse(localStorage.getItem(cfg.key+"Filter")||"[]");if(Array.isArray(f0))fl=f0.filter(function(k){return SHAPES.some(function(h){return h[0]===k})})}catch(e){}
     function mkChip(k,label){
       var sp=document.createElement("span");sp.className="sh-"+(k||"all");sp.setAttribute("role","button");sp.tabIndex=0;
@@ -615,7 +617,7 @@ function mkProdukBlock(cfg){
       chips.push({el:sp,k:k});lg.appendChild(sp);
     }
     mkChip(null,"Semua");
-    SHAPES.slice().sort(function(x,y){var o=["nugget","stick","abc","coin","crunchy"];return o.indexOf(x[0])-o.indexOf(y[0])}).forEach(function(h){mkChip(h[0],h[1])})}
+    SHAPES.slice().sort(function(x,y){var o=cfg.tag==="Rheon"?["bubble","breadcrumbs"]:cfg.tag==="Nonforming"?["frying","roasted"]:["nugget","stick","abc","coin","crunchy"];return o.indexOf(x[0])-o.indexOf(y[0])}).forEach(function(h){mkChip(h[0],h[1])})}
   items.forEach(function(it){
     var lb=document.createElement("label");lb.className="pi";var shp=shapeOf(it.name);if(shp)lb.className="pi sh sh-"+shp;
     var cb=document.createElement("input");cb.type="checkbox";cb.checked=has(it.id);
