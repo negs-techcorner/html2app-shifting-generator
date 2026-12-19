@@ -61,6 +61,18 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
 .ptog svg{transition:transform .3s ease}
 .ptog[aria-expanded="true"] svg{transform:rotate(180deg)}
 .pttl .bt{color:var(--ac);font-weight:600;margin-left:6px}
+.cact{position:relative}
+.csp{position:absolute;top:100%;right:0;margin-top:8px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:1}
+.card.hasct{min-height:250px}
+.card.hasct>*:not(.chead){margin-right:56px}
+.hdt{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;background:transparent;color:var(--mut);border:1px solid var(--bd);border-radius:10px}
+.hdt.on{color:var(--ac);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.hdw{display:flex;flex-direction:column;align-items:center}
+.drum.sm{margin-top:0;gap:0}
+.drum.sm::after{height:28px;left:0;right:0}
+.col.sm{height:84px;width:44px;padding:28px 0}
+.col.sm div{height:28px;line-height:28px;font-size:15px}
+.hdc{font-size:11px;color:var(--mut);margin-top:2px}
 .abc .sg,.abc .sn{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
 @media (prefers-reduced-motion:reduce){.pbody,.ptog svg{transition:none}}
 .plegend i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
@@ -87,7 +99,8 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
 .drum b{font-size:18px}
 .brand{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
 .brand h1{margin:0}
-.logo{flex:0 0 auto;width:34px;height:34px;padding:0;border-radius:10px;background:var(--ac);color:var(--acx);display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.brand h1 .ver{font-size:11px;font-weight:600;color:var(--mut);margin-left:4px;white-space:nowrap}
+.logo{flex:0 0 auto;width:34px;height:34px;padding:0;border-radius:10px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .logo:active{transform:scale(.92)}
 .abt{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:rgba(10,12,16,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .abt[hidden]{display:none}
@@ -112,7 +125,7 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
 </head>
 <body>
 <main>
-<div class="brand"><button class="logo" id="logo" type="button" aria-label="Logo Shifting Generator, tahan untuk info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><h1>Shifting Generator</h1><button class="icn" id="setb" type="button" title="Pengaturan" aria-label="Pengaturan" style="margin-left:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+<div class="brand"><button class="logo" id="logo" type="button" aria-label="Logo Shifting Generator, tahan untuk info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><h1>Shifting Generator <small class="ver">V.1.29</small></h1><button class="icn" id="setb" type="button" title="Pengaturan" aria-label="Pengaturan" style="margin-left:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
 <div class="card">
 <div class="row" style="margin-top:0"><button class="sec sq" id="mprev">◀</button><div><label for="mdate">Tanggal jadwal</label><input type="date" id="mdate"></div><button class="sec sq" id="mnext">▶</button></div>
 <div class="row" style="justify-content:center;gap:16px;margin-top:8px"><button class="icn" id="mrollb" title="Roll mundur (1 minggu)" aria-label="Roll mundur" style="flex:0 0 48px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button><button class="icn" id="mrollf" title="Roll maju (1 minggu)" aria-label="Roll maju" style="flex:0 0 48px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button><button class="icn" id="mreset" title="Reset ke jadwal awal" aria-label="Reset ke jadwal awal" style="flex:0 0 48px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button></div>
@@ -123,12 +136,11 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
 </main>
 <div class="abt" id="about" hidden role="dialog" aria-modal="true" aria-label="Tentang aplikasi"><div class="abc2">
 <button class="abx" id="aboutx" type="button" aria-label="Tutup">✕</button>
-<div class="aav"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-<div class="abg">● V.1.17 · Developer</div>
+<div class="abg">● V.1.29 · Developer</div>
 <h2 class="anm" style="color:var(--tx)">Nega Putra Riyanto</h2>
 <p class="asub">// Production Foreman · FP Division</p>
 <div class="agr"><div><small>Divisi</small><b>Further Processing</b></div><div><small>Perusahaan</small><b>PT. CPI Cicalengka</b></div><div><small>Role</small><b>Production Foreman</b></div><div><small>Bidang</small><b>IT · Self-taught</b></div></div>
-<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.17 · 2026</span></div>
+<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.29 · 2026</span></div>
 <div class="aft">Founder &amp; Creative Director · <b>Tech Corner</b></div>
 </div></div>
 <div class="abt" id="setd" hidden role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="abc2" style="text-align:left">
@@ -154,7 +166,7 @@ var RHEON=[
   {people:["Deden G","Ahmad H"]}]},
  {name:"Manual Breader Rheon",offset:60,shifts:[
   {people:["Fikri","Andri M","Ulpa S","Rina M"]},
-  {people:["Wulan N","Eva F","Taufik","M Rizky MP"]},
+  {people:["Wulan N","Eva F","Taufik","M Rizki"]},
   {people:["Nur'aeni","Ema S","Fajar Abdul","Asep Rohmat"]}]},
  {name:"Sortir",offset:60,shifts:[
   {people:["Fanny R"]},
@@ -195,7 +207,7 @@ var FP=[
   {people:["Indika"]},
   {people:["Teti"]}]},
  {name:"Cartoning",offset:0,shifts:[
-  {people:["Perry G","Dini","Rahma","Ikbal","Moh Wahyu","Asep S"]},
+  {people:["Perry G","Dini","Rahma","Ikbal","Siska A","Moh Wahyu","Asep S"]},
   {people:["Ina S","Jamal","Roma","Bella","Lia","Kania"]},
   {people:["M Rifki Z","Ade R","Windy","Yesi","Yunita","Dedi R"]}]}
 ];
@@ -206,7 +218,7 @@ var FP=[
    night:false = tanpa label "(... Malam)" walau jamnya malam. fixed:true = tanpa rolling shift (di bagian: seluruh bagian; di satu shift: orang di shift itu tetap di jamnya). */
 var SUP=[
  {name:"Foreman/KR",offset:0,gaps:[480,480],rp:true,hd:true,shifts:[
-  {people:["Ahmad S","Nega"]},
+  {people:["Ahmad S","Nega","Dicky P"]},
   {people:["Agung S","Andri A"]},
   {people:["M Ramdani","Dame"]}]},
  {name:"Seasoning",offset:0,lateAdd:120,gaps:[600,120,360],shifts:[
@@ -250,7 +262,7 @@ var THUMB=[
 var NF1=[
  {name:"Manual Breader & Input Nonforming",offset:0,shifts:[
   {people:["Yusup Rahman","Aji P","Dani R","Andri M"]},
-  {people:["Feri Eka","Yusup H","Taufik","M Rizky MP"]},
+  {people:["Feri Eka","Yusup H","Taufik","M Rizki"]},
   {people:["Deden G","Ahmad H","Fajar Abdul","Asep Rohmat"]}]},
  {name:"Sortir",offset:0,shifts:[
   {people:["Fanny R"]},
@@ -276,7 +288,7 @@ var NF2=[
   {people:["Indika"]},
   {people:["Teti"]}]},
  {name:"Cartoning",offset:0,shifts:[
-  {people:["Perry G","Moh Wahyu","Asep S","Dini","Rahma","Ikbal (Support MP)"]},
+  {people:["Perry G","Moh Wahyu","Asep S","Dini","Rahma","Ikbal (Support MP)","Siska A"]},
   {people:["Ina S","Roma","Bella","Lia","Kania","Jamal (Support MP)"]},
   {people:["M Rifki Z","Ade R","Windy","Yesi","Yunita","Dedi R (Support MP)"]}]}
 ];
@@ -291,7 +303,7 @@ var REPACK=[
   {people:["Tedi","Rizki"]},
   {people:["Robi","Danar"]}]},
  {name:"Input Bucket Elevator",offset:0,shifts:[
-  {people:["Kristanti","Ikbal"]},
+  {people:["Kristanti","Ikbal","Siska A"]},
   {people:["Neneng","Jamal"]},
   {people:["Dewi","Dedi R"]}]},
  {name:"MD, CW & Koordinator Cartoning",offset:0,shifts:[
@@ -395,7 +407,7 @@ function pd(s){var p=(s||"").split("-");return p.length==3?new Date(+p[0],+p[1]-
 function sun(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-x.getDay());return x}
 
 function save(){
-  try{localStorage.setItem("jadwalTim7",JSON.stringify({pageId:TEAMS[cur].id,master:MASTER,t:(function(){var o={};TEAMS.forEach(function(x){o[x.id]={dir:x.dir,off:x.off,sh:x.sh,dOff:x.defOff}});return o})()}))}catch(e){}
+  try{localStorage.setItem("jadwalTim7",JSON.stringify({pageId:TEAMS[cur].id,master:MASTER,t:(function(){var o={};TEAMS.forEach(function(x){o[x.id]={dir:x.dir,off:x.off,sh:x.sh,dOff:x.defOff,hdOff:!!x.hdOff,hdGap:x.hdGap}});return o})()}))}catch(e){}
 }
 function load(){try{return JSON.parse(localStorage.getItem("jadwalTim7"))}catch(e){return null}}
 
@@ -417,6 +429,21 @@ function drum(el,count,get,set){
     if(i!=get())set(i);
   });
   el.sync=function(){busy=true;go(get(),false);el.mark();setTimeout(function(){busy=false},200)};
+}
+
+/* drum kecil (tinggi baris 28px) untuk nilai bulat lo..hi, dipakai jarak antar split */
+function drumSm(el,lo,hi,get,set){
+  var n=hi-lo+1,h="",busy=false,RH=28;for(var i=0;i<n;i++)h+="<div>"+(lo+i)+"</div>";el.innerHTML=h;
+  var kids=el.children;
+  el.mark=function(){var v=get()-lo;for(var i=0;i<kids.length;i++)kids[i].className=i==v?"sel":""};
+  function go(i,sm){el.scrollTo({top:i*RH,behavior:sm?"smooth":"auto"})}
+  for(var i=0;i<kids.length;i++)(function(i){kids[i].onclick=function(){go(i,true)}})(i);
+  el.addEventListener("scroll",function(){
+    if(busy)return;
+    var i=Math.max(0,Math.min(n-1,Math.round(el.scrollTop/RH)));
+    if(lo+i!=get())set(lo+i);
+  });
+  el.sync=function(){busy=true;go(get()-lo,false);el.mark();setTimeout(function(){busy=false},200)};
 }
 
 var ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
@@ -457,11 +484,11 @@ function build(tm,idx){
     if(!sat&&!tm.sup)return tm.data;
     var out=[];
     tm.data.forEach(function(s){
-      var hdOn=sat&&(tm.hd||s.hd),hasSp=!!tm.sup&&s.shifts.some(function(x){return x.people.some(isSup)});
+      var hdOn=sat&&!tm.hdOff&&(tm.hd||s.hd),hasSp=!!tm.sup&&s.shifts.some(function(x){return x.people.some(isSup)});
       if(!hdOn&&!hasSp){out.push(s);return}
       if(hdOn){
         var ppl=[],gaps=[];
-        s.shifts.forEach(function(x,j){group(s,j).forEach(function(n){if(isSup(n))return;ppl.push({n:n,ab:j});gaps.push(300)})});
+        s.shifts.forEach(function(x,j){group(s,j).forEach(function(n){if(isSup(n))return;ppl.push({n:n,ab:j});gaps.push(Math.round((tm.hdGap||5)*60))})});
         out.push({name:s.name,offset:s.offset,fixed:true,gaps:gaps,shifts:ppl.map(function(n,i){return {night:i==0,people:[n.n],ab:n.ab}})});
       }else{
         out.push(Object.assign({},s,{shifts:s.shifts.map(function(x){return Object.assign({},x,{people:x.people.filter(function(n){return !isSup(n)})})})}));
@@ -477,7 +504,9 @@ function build(tm,idx){
     if(D[1]&&!tm.sup)D[1].shifts.forEach(function(x,j){b.push(timeText(D[1],j,t0).split(" ")[0])});
     q(".tinfo").textContent=(D[0].name?D[0].name+": ":"")+a.join(" · ")+(b.length?"  |  Bagian lain: "+b.join(" · "):"");
   }
+  var hdDrums=[],hdT=0;
   function view(){
+    hdDrums=[];
     var d=pd(tgt.value),v=q(".view");v.innerHTML="";
     var D=cdata(),gs=tm.groups||[{title:tm.title,sections:D.map(function(x,i){return i})}];
     gs.forEach(function(g){
@@ -485,7 +514,28 @@ function build(tm,idx){
       var card=document.createElement("div");card.className="card";
       var ch=document.createElement("div");ch.className="chead";
       var h=document.createElement("div");h.className="head";h.textContent=headText(d,g.title);ch.appendChild(h);
-      if(tm.groups){var cb=mkCopy();cb.onclick=function(){copyText(text(g))};ch.appendChild(cb)}
+      var ca=document.createElement("div");ca.className="cact";var sp=document.createElement("div");sp.className="csp";
+      if(tm.groups){var cb=mkCopy();cb.onclick=function(){copyText(text(g))};ca.appendChild(cb)}
+      /* mode split Sabtu bisa dimatikan (jadwal seperti hari biasa); tombol hanya muncul di hari Sabtu pada card yang memakai mode split */
+      if(d.getDay()==6&&(tm.hd||g.sections.some(function(si){return tm.data[si]&&tm.data[si].hd}))){
+        var tg=document.createElement("button");tg.type="button";tg.className="hdt"+(tm.hdOff?"":" on");
+        tg.setAttribute("aria-pressed",tm.hdOff?"false":"true");
+        var tl="Mode split Sabtu: "+(tm.hdOff?"mati (jadwal seperti hari biasa)":"aktif");tg.title=tl;tg.setAttribute("aria-label",tl);
+        tg.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>';
+        tg.onclick=function(){tm.hdOff=!tm.hdOff;save();info();view()};
+        sp.appendChild(tg);
+        if(!tm.hdOff){
+          var gw=document.createElement("div");gw.className="hdw";gw.title="Jarak waktu antar split (jam)";
+          var gd=document.createElement("div");gd.className="drum sm";var gc=document.createElement("div");gc.className="col sm";gd.appendChild(gc);
+          var gl=document.createElement("div");gl.className="hdc";gl.textContent="jam";
+          gw.appendChild(gd);gw.appendChild(gl);sp.appendChild(gw);
+          drumSm(gc,1,12,function(){return Math.round(tm.hdGap||5)},function(v){tm.hdGap=v;gc.mark();save();clearTimeout(hdT);hdT=setTimeout(function(){info();view()},350)});
+          hdDrums.push(gc);
+        }
+      }
+      /* kontrol split melayang di bawah tombol salin (tidak menambah tinggi header); isi card diberi ruang di kanan */
+      if(sp.firstChild){ca.appendChild(sp);card.classList.add("hasct");if(!ca.querySelector(".icn")){ca.style.minWidth="38px";ca.style.minHeight="38px"}}
+      if(ca.firstChild)ch.appendChild(ca);
       card.appendChild(ch);
       g.sections.forEach(function(si){
         var s=D[si],c=document.createElement("div");c.style.marginBottom="16px";
@@ -506,6 +556,7 @@ function build(tm,idx){
       });
       v.appendChild(card);
     });
+    hdDrums.forEach(function(e){e.sync()});
   }
   function text(g){
     var d=pd(tgt.value),D=cdata(),idx=g?g.sections:D.map(function(x,i){return i});
@@ -542,6 +593,7 @@ function build(tm,idx){
     });
   }
   info();view();abcR();
+  root.onshow=function(){hdDrums.forEach(function(e){e.sync()})};
   root.refresh=function(){info();view();abcR()};
   return root;
 }
@@ -879,6 +931,7 @@ TEAMS.forEach(function(tm,i){
   if(s){tm.off=s.off||{}}
   tm.dir="1";tm.off=tm.off||{};
   tm.sh=(s&&s.sh)||[true,true,true];
+  tm.hdOff=!!(s&&s.hdOff);tm.hdGap=(s&&typeof s.hdGap=="number"&&s.hdGap>=1&&s.hdGap<=12)?Math.round(s.hdGap):5;
   if(tm.defOff){
     var prev=(s&&s.dOff)||(s?tm.legacyDef:null);
     if(prev)prev.forEach(function(n){if(tm.defOff.indexOf(n)<0&&tm.off[n]===true)tm.off[n]=false});
