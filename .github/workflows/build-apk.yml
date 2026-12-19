@@ -37,7 +37,7 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npx cap add android
-          python3 patch_android.py fullscreen
+          python3 patch_android.py 
 
       - name: Configure Android Manifest, Version & Adaptive Launcher Icons
         run: |
