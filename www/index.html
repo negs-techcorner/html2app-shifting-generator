@@ -2,8 +2,11 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171b" media="(prefers-color-scheme: dark)">
 <title>Shifting Generator</title>
+<meta name="claude:search" content="Aplikasi pembuat jadwal shift rolling mingguan untuk tim produksi (Rheon, Fla, MHW, FP, Support, Thumbling, NF1, NF2, Repack). Pilih tanggal dan jam awal, lalu salin jadwal siap tempel ke WhatsApp. Ada halaman Overtime, Produk, dan Supply. Mirip aplikasi penjadwalan shift atau roster.">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mut:#6b7380;--bd:#dde1e7;--ac:#2563eb;--acx:#fff;--off:#e5e7eb;--ok:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171b;--card:#1d2127;--tx:#eceff3;--mut:#98a1ae;--bd:#2f3640;--ac:#3b82f6;--off:#2a3038;--ok:#4ade80}}
@@ -121,11 +124,22 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
 .aft b{color:var(--ac);font-weight:600}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ok);color:#000;padding:8px 16px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
+/* tampilan native (tanpa ciri web view): tanpa seleksi teks, highlight ketuk, pull-to-refresh, scrollbar */
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0;height:0;display:none}
+*{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+button,.tab,.chip,.opt,.plegend span,.col div,label{touch-action:manipulation;cursor:default}
+button:focus,button:focus-visible,input:focus,select:focus,textarea:focus{outline:none}
+input[type=date]::-webkit-calendar-picker-indicator{cursor:default}
+*,*:focus,*:focus-visible,*:active{outline:none!important;-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
+button::-moz-focus-inner{border:0}
+button:active,.chip:active,.tab:active,.opt:active{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
 <main>
-<div class="brand"><button class="logo" id="logo" type="button" aria-label="Logo Shifting Generator, tahan untuk info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><h1>Shifting Generator <small class="ver">V.1.29</small></h1><button class="icn" id="setb" type="button" title="Pengaturan" aria-label="Pengaturan" style="margin-left:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+<div class="brand"><button class="logo" id="logo" type="button" aria-label="Logo Shifting Generator, tahan untuk info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button><h1>Shifting Generator <small class="ver">V.1.37</small></h1><button class="icn" id="setb" type="button" title="Pengaturan" aria-label="Pengaturan" style="margin-left:auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
 <div class="card">
 <div class="row" style="margin-top:0"><button class="sec sq" id="mprev">◀</button><div><label for="mdate">Tanggal jadwal</label><input type="date" id="mdate"></div><button class="sec sq" id="mnext">▶</button></div>
 <div class="row" style="justify-content:center;gap:16px;margin-top:8px"><button class="icn" id="mrollb" title="Roll mundur (1 minggu)" aria-label="Roll mundur" style="flex:0 0 48px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button><button class="icn" id="mrollf" title="Roll maju (1 minggu)" aria-label="Roll maju" style="flex:0 0 48px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button><button class="icn" id="mreset" title="Reset ke jadwal awal" aria-label="Reset ke jadwal awal" style="flex:0 0 48px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button></div>
@@ -136,11 +150,11 @@ textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--
 </main>
 <div class="abt" id="about" hidden role="dialog" aria-modal="true" aria-label="Tentang aplikasi"><div class="abc2">
 <button class="abx" id="aboutx" type="button" aria-label="Tutup">✕</button>
-<div class="abg">● V.1.29 · Developer</div>
+<div class="abg">● V.1.37 · Developer</div>
 <h2 class="anm" style="color:var(--tx)">Nega Putra Riyanto</h2>
 <p class="asub">// Production Foreman · FP Division</p>
 <div class="agr"><div><small>Divisi</small><b>Further Processing</b></div><div><small>Perusahaan</small><b>PT. CPI Cicalengka</b></div><div><small>Role</small><b>Production Foreman</b></div><div><small>Bidang</small><b>IT · Self-taught</b></div></div>
-<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.29 · 2026</span></div>
+<div class="aap"><small>Aplikasi</small><b>Shifting Generator</b><span>// sistem rolling mingguan · V.1.37 · 2026</span></div>
 <div class="aft">Founder &amp; Creative Director · <b>Tech Corner</b></div>
 </div></div>
 <div class="abt" id="setd" hidden role="dialog" aria-modal="true" aria-label="Pengaturan"><div class="abc2" style="text-align:left">
@@ -191,8 +205,8 @@ var MHW=[
 ];
 var FP=[
  {name:"Bowlcutter, Grinder, Unimix",offset:0,rp:true,shifts:[
-  {people:["M Dendi","Deden S","Raden"]},
-  {people:["Renal","Ridho","Perry I"]},
+  {people:["M Dendi","Deden S","Raden","Ikbal"]},
+  {people:["Renal","Ridho","Perry I","Sansan"]},
   {people:["Indra","M Rava","Dadi"]}]},
  {name:"Revo, Fryer",offset:0,shifts:[
   {people:["Ilham","Budi K"]},
@@ -207,7 +221,7 @@ var FP=[
   {people:["Indika"]},
   {people:["Teti"]}]},
  {name:"Cartoning",offset:0,shifts:[
-  {people:["Perry G","Dini","Rahma","Ikbal","Siska A","Moh Wahyu","Asep S"]},
+  {people:["Perry G","Dini","Rahma","Siska A","Moh Wahyu","Asep S"]},
   {people:["Ina S","Jamal","Roma","Bella","Lia","Kania"]},
   {people:["M Rifki Z","Ade R","Windy","Yesi","Yunita","Dedi R"]}]}
 ];
@@ -253,11 +267,11 @@ var SUP=[
    Dipasang di tim (MHW) atau di satu bagian saja (FP: Bowlcutter, Grinder, Unimix; Supporting: Foreman/KR). */
 var THUMB=[
  {name:"Op. Thumbling",offset:0,shifts:[
-  {people:["M Dendi","Deden S","Andi S"]},
+  {people:["M Dendi","Deden S","Ikbal","Andi S"]},
   {people:["Sansan","Renal","Egi"]},
   {people:["Dadi","Indra","Lyo"]}]}
 ];
-/* defOff = nama yang otomatis OFF (Thumbling: Egi, Lyo, Andi S). Nama yang dikeluarkan dari daftar ini otomatis jadi ON, nama yang ditambahkan jadi OFF. legacyDef = daftar default versi lama untuk migrasi. Klik nama untuk masuk; pilihan yang sudah kamu atur sendiri tidak ditimpa. */
+/* defOff = nama yang otomatis OFF (Thumbling: Egi, Lyo, Andi S, Ikbal). Nama yang dikeluarkan dari daftar ini otomatis jadi ON, nama yang ditambahkan jadi OFF. legacyDef = daftar default versi lama untuk migrasi. Klik nama untuk masuk; pilihan yang sudah kamu atur sendiri tidak ditimpa. */
 /* NF1 (Input Nonforming Line IQF 1): jam shift pertama = drum master (tof:0), jam berikutnya +8 jam. Atur drum ke 22.06 untuk 22.06, 06.06, 14.06. */
 var NF1=[
  {name:"Manual Breader & Input Nonforming",offset:0,shifts:[
@@ -288,7 +302,7 @@ var NF2=[
   {people:["Indika"]},
   {people:["Teti"]}]},
  {name:"Cartoning",offset:0,shifts:[
-  {people:["Perry G","Moh Wahyu","Asep S","Dini","Rahma","Ikbal (Support MP)","Siska A"]},
+  {people:["Perry G","Moh Wahyu","Asep S (Support MP)","Dini","Rahma","Siska A"]},
   {people:["Ina S","Roma","Bella","Lia","Kania","Jamal (Support MP)"]},
   {people:["M Rifki Z","Ade R","Windy","Yesi","Yunita","Dedi R (Support MP)"]}]}
 ];
@@ -341,7 +355,7 @@ var PRODUK_NF=[
  "Hangry Chicken Katsu","Bakmi GM Katsu","ISO Ide Katsu"
 ];
 /* Daftar produk Rheon (halaman Produk, card ketiga). */
-var PRODUK_RHEON=["Fiesta Cheesy Bombs 400 gr","Fiesta Cheesy Lover 400 gr"];
+var PRODUK_RHEON=["Fiesta Cheesy Bombs 400 gr","Chilli Bombs 400 gr","Fiesta Cheesy Lover 400 gr"];
 /* Supply Utility Forming: tiap card = satu pesan. Semua jam dihitung dari jam Input Fryer.
    tanggal pesan = tanggal master (dd = geser hari, default 0). tof = selisih menit Input Fryer dari drum master
    (0 = sama dengan master, 60 = 1 jam lebih lambat). kind = judul card (jam acuan: Input Fryer / Input Roasting). off/t = selisih menit dari Input Fryer.
@@ -386,7 +400,7 @@ var TEAMS=[
  {id:"mhw",abc:true,label:"MHW",title:"Berikut Jadwal tim MHW, Kawashima & IQF",nl:true,rp:true,hd:true,sup:/\(Support MHW\)$/,supName:"Support MHW",base:"2026-12-06",tof:0,data:MHW},
  {id:"fp",abc:true,label:"FP",title:"Berikut Jadwal tim FP",base:"2026-12-06",tof:0,groups:[{label:"MP",title:"Berikut Jadwal tim MP",sections:[0,1]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[2]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[3,4]}],data:FP},
  {id:"sup",abc:true,abFix:true,label:"Support",title:"Berikut Jadwal Supporting",base:"2026-12-06",tof:0,groups:[{label:"Foreman/KR",title:"Berikut Jadwal Foreman/KR",sections:[0]},{label:"Support",title:"Berikut Jadwal Supporting",sections:[1,2,3,4,5]}],data:SUP},
- {id:"thumb",abc:true,label:"Thumbling",title:"Berikut Jadwal tim Thumbling",base:"2026-12-06",tof:0,defOff:["Egi","Lyo","Andi S"],legacyDef:["Perry","Egi","Fikri","Lyo","Dendi","Andi S","Sansan"],data:THUMB},
+ {id:"thumb",abc:true,label:"Thumbling",title:"Berikut Jadwal tim Thumbling",base:"2026-12-06",tof:0,defOff:["Egi","Lyo","Andi S","Ikbal"],legacyDef:["Perry","Egi","Fikri","Lyo","Dendi","Andi S","Sansan"],data:THUMB},
  {id:"nf1",abc:true,label:"NF1",title:"Berikut Jadwal tim Input Nonforming Line IQF 1",base:"2026-12-06",tof:0,data:NF1},
  {id:"nf2",abc:true,label:"NF2",title:"Berikut Jadwal tim Input Nonforming",base:"2026-12-06",tof:0,groups:[{label:"FP",title:"Berikut Jadwal tim FP",sections:[0]},{label:"MD, CW & Koordinator Cartoning",title:"Berikut Jadwal tim MD, CW & Koordinator Cartoning",hn:true,sections:[1]},{label:"Packing",title:"Berikut Jadwal tim Packing",sections:[2,3]}],data:NF2},
  {id:"repack",abc:true,label:"Repack",title:"Berikut Jadwal tim Repack",base:"2026-12-06",tof:0,defOff:["Ridho","Perry I","Andri R","Ilham","Fikri"],groups:[{label:"A",title:"Berikut Jadwal tim Repack",sh:0,sections:[0,1,2,3,4]},{label:"B",title:"Berikut Jadwal tim Repack",sh:1,sections:[0,1,2,3,4]},{label:"C",title:"Berikut Jadwal tim Repack",sh:2,sections:[0,1,2,3,4]}],data:REPACK},
@@ -523,7 +537,7 @@ function build(tm,idx){
         var tl="Mode split Sabtu: "+(tm.hdOff?"mati (jadwal seperti hari biasa)":"aktif");tg.title=tl;tg.setAttribute("aria-label",tl);
         tg.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>';
         tg.onclick=function(){tm.hdOff=!tm.hdOff;save();info();view()};
-        sp.appendChild(tg);
+        (tm.groups?sp:ca).appendChild(tg); /* tanpa tombol salin per card (mis. MHW): tombol split menempati posisi tombol salin, drum jam di bawahnya */
         if(!tm.hdOff){
           var gw=document.createElement("div");gw.className="hdw";gw.title="Jarak waktu antar split (jam)";
           var gd=document.createElement("div");gd.className="drum sm";var gc=document.createElement("div");gc.className="col sm";gd.appendChild(gc);
@@ -1020,6 +1034,19 @@ document.addEventListener("touchend",function(e){
     var n=cur+(dx<0?1:-1);if(n>=0&&n<TEAMS.length)show(n);
   }
 },{passive:true});
+
+/* tampilan native: matikan menu tekan-lama, zoom cubit, dan zoom ganda */
+(function(){
+  function ed(e){var n=e.target;return n&&n.closest&&n.closest("input,textarea")}
+  document.addEventListener("contextmenu",function(e){if(!ed(e))e.preventDefault()});
+  document.addEventListener("selectstart",function(e){if(!ed(e))e.preventDefault()});
+  document.addEventListener("dragstart",function(e){e.preventDefault()});
+  ["gesturestart","gesturechange","gestureend"].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()})});
+  document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+  document.addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+  document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&(e.key=="+"||e.key=="-"||e.key=="=" ||e.key=="0"))e.preventDefault()});
+})();
 </script>
+
 </body>
 </html>
