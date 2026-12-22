@@ -131,6 +131,87 @@ public class MainActivity extends BridgeActivity {
                 .show();
     }
 
+    // Pemindai kamera: daftar semua ID kamera yang bisa dibaca aplikasi (untuk mencari lensa ultrawide)
+    private static final String NL = System.getProperty("line.separator");
+
+    private String describeCam(String id, android.hardware.camera2.CameraCharacteristics c, boolean listed) {
+        StringBuilder sb = new StringBuilder();
+        Integer face = c.get(android.hardware.camera2.CameraCharacteristics.LENS_FACING);
+        String fs = face == null ? "?" : (face == 0 ? "DEPAN" : (face == 1 ? "BELAKANG" : "EKSTERNAL"));
+        sb.append("ID ").append(id).append(" | ").append(fs).append(listed ? "" : " | TIDAK TERDAFTAR tapi bisa dibaca").append(NL);
+        float[] fl = c.get(android.hardware.camera2.CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS);
+        android.util.SizeF ps = c.get(android.hardware.camera2.CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE);
+        android.util.Size px = c.get(android.hardware.camera2.CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE);
+        if (fl != null && fl.length > 0 && ps != null) {
+            double w = ps.getWidth(), h = ps.getHeight(), f = fl[0];
+            double fov = Math.toDegrees(2 * Math.atan(w / (2 * f)));
+            double eq = f * 43.27 / Math.sqrt(w * w + h * h);
+            sb.append("  fokus ").append(String.format("%.1f", f)).append(" mm, sudut ").append(Math.round(fov))
+              .append(" deg, setara ").append(Math.round(eq)).append(" mm");
+            if (face != null && face == 1 && eq < 20) sb.append("  <== KEMUNGKINAN ULTRAWIDE");
+            sb.append(NL);
+        }
+        if (px != null) sb.append("  sensor ").append(px.getWidth()).append("x").append(px.getHeight()).append(NL);
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.util.Range<Float> zr = c.get(android.hardware.camera2.CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE);
+            if (zr != null) sb.append("  zoom ").append(zr.getLower()).append(" - ").append(zr.getUpper()).append(NL);
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            int[] caps = c.get(android.hardware.camera2.CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES);
+            boolean logical = false;
+            if (caps != null) for (int k : caps) if (k == 11) logical = true;
+            sb.append("  kamera logis: ").append(logical ? "ya" : "tidak");
+            java.util.Set<String> ph = c.getPhysicalCameraIds();
+            if (ph != null && !ph.isEmpty()) sb.append(" | fisik: ").append(ph);
+            sb.append(NL);
+        }
+        sb.append(NL);
+        return sb.toString();
+    }
+
+    private String scanCameras() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(Build.MANUFACTURER).append(" ").append(Build.MODEL).append(" | Android ")
+          .append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")").append(NL).append(NL);
+        try {
+            android.hardware.camera2.CameraManager cm = (android.hardware.camera2.CameraManager) getSystemService(CAMERA_SERVICE);
+            java.util.List<String> listed = java.util.Arrays.asList(cm.getCameraIdList());
+            sb.append("Terdaftar untuk aplikasi: ").append(listed).append(NL).append(NL);
+            for (int i = 0; i < 10; i++) {
+                String id = String.valueOf(i);
+                try {
+                    sb.append(describeCam(id, cm.getCameraCharacteristics(id), listed.contains(id)));
+                } catch (Exception e) {
+                    if (listed.contains(id)) sb.append("ID ").append(id).append(": gagal dibaca").append(NL).append(NL);
+                }
+            }
+        } catch (Exception e) {
+            sb.append("Error: ").append(e);
+        }
+        return sb.toString();
+    }
+
+    private void showScan() {
+        final String report = scanCameras();
+        android.widget.TextView tv = new android.widget.TextView(this);
+        tv.setText(report);
+        tv.setTypeface(android.graphics.Typeface.MONOSPACE);
+        tv.setTextSize(11);
+        tv.setPadding(40, 24, 40, 24);
+        tv.setTextIsSelectable(true);
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(tv);
+        new android.app.AlertDialog.Builder(this)
+            .setTitle("Pemindai kamera")
+            .setView(sv)
+            .setPositiveButton("Tutup", null)
+            .setNeutralButton("Salin", (d, w) -> {
+                android.content.ClipboardManager cb = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                cb.setPrimaryClip(android.content.ClipData.newPlainText("kamera", report));
+            })
+            .show();
+    }
+
     // Tombol kembali: beri kesempatan halaman menanganinya (window.__back), jika tidak minta konfirmasi keluar
     private android.app.AlertDialog exitDialog;
 
@@ -197,7 +278,7 @@ public class MainActivity extends BridgeActivity {
         if (uri == null) return null;
         try (OutputStream out = getContentResolver().openOutputStream(uri)) {
             out.write(Base64.decode(b64, Base64.DEFAULT));
-            getSharedPreferences("files", MODE_PRIVATE).edit().putString("last", uri.toString()).apply();
+            getSharedPreferences("files", MODE_PRIVATE).edit().putString("last", uri.toString()).putString("lastType", "image/jpeg").apply();
             return uri;
         } catch (Exception e) {
             getContentResolver().delete(uri, null, null);
@@ -232,7 +313,7 @@ public class MainActivity extends BridgeActivity {
                 if (last != null) {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW)
-                            .setDataAndType(Uri.parse(last), "image/jpeg")
+                            .setDataAndType(Uri.parse(last), getSharedPreferences("files", MODE_PRIVATE).getString("lastType", "image/jpeg"))
                             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
                         return;
                     } catch (Exception e) { /* lanjut buka aplikasi galeri */ }
@@ -243,6 +324,55 @@ public class MainActivity extends BridgeActivity {
                     android.widget.Toast.makeText(MainActivity.this, "Aplikasi galeri tidak ditemukan", android.widget.Toast.LENGTH_SHORT).show();
                 }
             });
+        }
+        // Rekam video: ditulis bertahap ke Movies/PhotoStamp agar tidak memenuhi memori
+        private Uri vUri;
+        private OutputStream vOut;
+
+        @JavascriptInterface public boolean videoBegin(String name, String mime) {
+            if (Build.VERSION.SDK_INT < 29) return false;
+            try {
+                if (vOut != null) videoEnd();
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.Video.Media.DISPLAY_NAME, name);
+                v.put(MediaStore.Video.Media.MIME_TYPE, mime);
+                v.put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/PhotoStamp");
+                v.put(MediaStore.Video.Media.IS_PENDING, 1);
+                vUri = getContentResolver().insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, v);
+                if (vUri == null) return false;
+                vOut = getContentResolver().openOutputStream(vUri);
+                return vOut != null;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface public boolean videoChunk(String b64) {
+            try {
+                vOut.write(Base64.decode(b64, Base64.DEFAULT));
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface public boolean videoEnd() {
+            if (vOut == null) return false;
+            try {
+                vOut.close();
+                vOut = null;
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.Video.Media.IS_PENDING, 0);
+                getContentResolver().update(vUri, v, null, null);
+                getSharedPreferences("files", MODE_PRIVATE).edit().putString("last", vUri.toString()).putString("lastType", "video/*").apply();
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface public void scanCameras() {
+            runOnUiThread(() -> showScan());
         }
         @JavascriptInterface public boolean isMockLocation() {
             return lastMock > 0 && SystemClock.elapsedRealtime() - lastMock < 30000;
